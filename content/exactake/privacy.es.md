@@ -59,7 +59,7 @@ Al activar la sincronización, guardamos una copia de los siguientes datos en la
 - rutinas de entrenamiento;
 - ajustes de nutrición: tipo de alimentación y reglas propias, modalidad de objetivos y ajustes de planificación (incluidos los datos sobre tu situación de salud que se usan para determinar los límites máximos), edad en meses, peso de referencia, tipo y volumen de entrenamiento, ciclo, tabaquismo, seguimiento médico y, si los indicas, embarazo (con la semana de gestación y el peso anterior al embarazo), lactancia (con el patrón de lactancia) y meses transcurridos desde el parto.
 
-- **Base jurídica:** tu consentimiento explícito, art. 9.2.a y art. 6.1.a RGPD. Sin tu consentimiento, la app no sube ningún dato.
+- **Base jurídica:** tu consentimiento explícito, art. 9.2.a y art. 6.1.a RGPD. Sin tu consentimiento, la app no sube ningún dato. Como prueba, guardamos en tu cuenta qué texto de consentimiento se aplica, tu decisión y la fecha, hasta que elimines la cuenta.
 - **Retirada del consentimiento:** en cualquier momento en **Ajustes → Cuenta y sincronización → Detener sincronización**. Eliminamos entonces la copia en la nube y se conservan los datos en tu dispositivo. La retirada surte efectos para el futuro.
 - **Ubicación:** Google Cloud Firestore en centros de datos de Google. Para las transferencias a EE. UU., consulta el apartado 13.
 - **Conservación:** hasta que retires el consentimiento o elimines la cuenta.

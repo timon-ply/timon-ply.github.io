@@ -73,7 +73,7 @@ When you turn on sync, we store a copy of the following data in the cloud so tha
 - workout routines;
 - nutrition settings: diet type and your own rules, target mode and planning settings (including your health context for upper amounts), age in months, reference weight, training type and volume, cycle, smoking, medical supervision and – if provided – pregnancy (with week of pregnancy and pre-pregnancy weight), breastfeeding (with pattern) and months after birth.
 
-- **Legal basis:** your explicit consent, Art. 9(2)(a) and Art. 6(1)(a) GDPR. Without consent the app uploads nothing.
+- **Legal basis:** your explicit consent, Art. 9(2)(a) and Art. 6(1)(a) GDPR. Without consent the app uploads nothing. As proof we store in your account which consent text applies, your decision and the time, until you delete the account.
 - **Withdrawal:** at any time under **Settings → Account & sync → Stop sync**. We then delete the cloud copy; the data on your device stays. Withdrawal applies to the future.
 - **Location:** Google Cloud Firestore in Google data centres; for transfers to the USA see section 13.
 - **Retention:** until withdrawal or account deletion.

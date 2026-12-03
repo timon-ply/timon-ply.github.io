@@ -57,7 +57,7 @@ Wenn du die Synchronisierung einschaltest, speichern wir eine Kopie folgender Da
 - Trainingsroutinen;
 - Ernährungseinstellungen: Ernährungsform und eigene Regeln, Zielmodus und Planungseinstellungen (auch dein Gesundheitskontext für Höchstmengen), Alter in Monaten, Referenzgewicht, Trainingsart und -umfang, Zyklus, Rauchen, ärztliche Betreuung und – falls angegeben – Schwangerschaft (mit Schwangerschaftswoche und Gewicht vor der Schwangerschaft), Stillzeit (mit Stillmuster) und Monate nach der Geburt.
 
-- **Rechtsgrundlage:** deine ausdrückliche Einwilligung, Art. 9 Abs. 2 lit. a und Art. 6 Abs. 1 lit. a DSGVO. Ohne Einwilligung lädt die App nichts hoch.
+- **Rechtsgrundlage:** deine ausdrückliche Einwilligung, Art. 9 Abs. 2 lit. a und Art. 6 Abs. 1 lit. a DSGVO. Ohne Einwilligung lädt die App nichts hoch. Als Nachweis speichern wir in deinem Konto, welcher Einwilligungstext gilt, deine Entscheidung und den Zeitpunkt, bis du das Konto löschst.
 - **Widerruf:** jederzeit unter **Einstellungen → Konto & Sync → Synchronisierung beenden**. Wir löschen dann die Cloud-Kopie; die Daten auf deinem Gerät bleiben. Der Widerruf gilt für die Zukunft.
 - **Speicherort:** Google Cloud Firestore in Rechenzentren von Google; zur Übermittlung in die USA siehe Abschnitt 13.
 - **Speicherdauer:** bis zum Widerruf oder zur Kontolöschung.
