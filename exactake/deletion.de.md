@@ -14,23 +14,32 @@ redirect_from:
 ---
 # Löschung und Datenkontrollen für Exactake
 
-Zuletzt aktualisiert: 23. Juni 2026
+Exactake von Timon Polley
 
-## Primäre Methode
+## Konto löschen {#konto-loeschen}
 
-Exactake bietet derzeit kein App-Konto und keine Cloud-Synchronisierung. Es gibt kein entferntes Konto zu löschen; verwenden Sie die In-App-Lösch-/Zurücksetzfunktionen, die Betriebssystem-Speicherkontrollen oder deinstallieren Sie die App, um lokale Daten vom Gerät zu entfernen.
+**In der App:** Einstellungen → Konto & Sync → Konto löschen. Melde dich zur Bestätigung erneut an.
 
-## In-App-Kontrollen
+**Ohne App:** Schreib eine E-Mail an dev@timonply.com mit dem Betreff „Konto löschen" **von der E-Mail-Adresse deines Kontos**. Wir löschen das Konto innerhalb eines Monats und bestätigen es dir per E-Mail. Kommt die Anfrage von einer anderen Adresse, schicken wir zuerst eine Bestätigungsanfrage an die Kontoadresse.
 
-Verwenden Sie Export-, Import-, Zurücksetz- oder Löschfunktionen in den App-Einstellungen, sofern verfügbar. Exportdateien können sensible Daten enthalten und sollten sicher gespeichert werden.
+## Was wir löschen
 
-## Manuelle Anfrage
+- dein Konto (E-Mail-Adresse, Konto-ID, Anmeldedaten);
+- die Cloud-Kopie deiner synchronisierten Daten (Mahlzeitenpläne, Trainingsroutinen, Ernährungseinstellungen);
+- Coaching-Verbindungen, Freigaben, Check-ins, Nachrichten und Fotos.
 
-Wenn Sie die In-App-Kontrollen nicht nutzen können, kontaktieren Sie dev@timonply.com von der mit dem Konto verbundenen E-Mail-Adresse, soweit anwendbar. Vor der Bearbeitung kann eine angemessene Verifizierung erforderlich sein.
+## Was bleibt
 
-## Aufbewahrungsausnahmen
+- **Daten auf deinem Handy** löschen wir nicht aus der Ferne. Lösche sie in der App unter Einstellungen → Daten & Datenschutz oder deinstalliere die App.
+- **Berichtslinks** sind nicht mit deinem Konto verknüpft. Ziehe sie in der App zurück; sonst laufen sie nach 7 Tagen ab und der verschlüsselte Inhalt wird gelöscht. Eine inhaltslose Kennung bleibt, damit die Adresse nicht wiederverwendet wird.
+- **Dein Coach** behält, was er sich außerhalb von Exactake notiert oder gespeichert hat.
+- **Bei Google** (unserem Dienstleister) sind gelöschte Daten nach höchstens 180 Tagen auch aus den Systemen entfernt.
 
-Einige Daten können aufbewahrt werden, soweit dies für Sicherheit, Betrugsprävention, Abrechnung, gesetzliche Pflichten, Nachweisführung, Streitbeilegung, Missbrauchsberichte oder die Rechte anderer Nutzer erforderlich ist. Nicht mehr benötigte Daten werden gelöscht oder anonymisiert.
+## Nur einzelne Daten löschen
+
+Ohne das Konto zu löschen: Synchronisierung beenden (löscht die Cloud-Kopie), einzelne Check-ins löschen, Coaching-Freigaben beenden, Berichtslinks zurückziehen — jeweils in der App. Ohne App per E-Mail wie oben.
+
+Weitere Informationen: [Datenschutzerklärung](https://timonply.com/exactake/privacy.de/) · [Impressum](https://timonply.com/exactake/impressum.de/)
 
 ## Verwandte öffentliche Pfade
 

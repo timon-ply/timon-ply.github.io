@@ -1,4 +1,4 @@
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -11,6 +11,25 @@ const businessIdLines = {
   "es": "Número de identificación a efectos del IVA, conforme al § 27a UStG: DE460704313",
   "fr": "Numéro d’identification TVA, conformément au § 27a UStG : DE460704313",
   "ja": "付加価値税識別番号（USt-IdNr.、ドイツ売上税法第27a条）: DE460704313"
+};
+
+const exactakeImpressumLines = {
+  de: [
+    'Verantwortlich für journalistisch-redaktionelle Inhalte nach § 18 Abs. 2 MStV: Timon Polley, Anschrift wie oben.',
+    'Zentrale Kontaktstelle nach Art. 11 und 12 DSA für Behörden und Nutzer: dev@timonply.com (Deutsch, Englisch).',
+  ],
+  en: [
+    'Responsible for journalistic and editorial content under Section 18(2) MStV: Timon Polley, address as above.',
+    'Single point of contact under Articles 11 and 12 DSA for authorities and users: dev@timonply.com (German, English).',
+  ],
+  es: [
+    'Responsable del contenido periodístico y editorial conforme al § 18.2 MStV: Timon Polley, con la dirección indicada arriba.',
+    'Punto de contacto único para autoridades y usuarios conforme a los arts. 11 y 12 del DSA: dev@timonply.com (alemán e inglés).',
+  ],
+  ja: [
+    'MStV第18条第2項に基づく報道・編集コンテンツの責任者：Timon Polley（住所は上記のとおり）。',
+    'DSA第11条および第12条に基づく当局および利用者向けの単一連絡窓口：dev@timonply.com（ドイツ語、英語）。',
+  ],
 };
 
 const languages = [
@@ -715,10 +734,14 @@ function csaeDoc(appKey, app, lang) {
 function appImpressum(appKey, app, lang) {
   const l = tr[lang.code];
   const title = titleFor(lang.code, l.impressumTitle, app.name);
-  const country = lang.code === 'fr' ? 'Allemagne' : 'Germany';
-  const emailLabel = lang.code === 'fr' ? 'E-mail' : 'Email';
-  const phoneLabel = lang.code === 'fr' ? 'Téléphone' : 'Phone';
-  return `${frontmatter({ title, docId: `${appKey}-impressum`, docType: l.impressumTitle, appName: app.name, lang, permalink: `/${appKey}/impressum.${lang.code}/`, redirects: docRedirects(appKey, 'impressum', lang.code) })}\n# ${title}\n\n${l.lastUpdated}: ${l.date}\n\n## ${l.controller}\n\nTimon Polley<br>\nGutenbergstraße 5<br>\n51469 Bergisch Gladbach<br>\n${country}\n\n${emailLabel}: [dev@timonply.com](mailto:dev@timonply.com)<br>\n${phoneLabel}: +49 178 9702884\n\n## ${l.providerInfo}\n\n${copyFor('appProviderInfo', lang.code)}\n\n${businessIdLines[lang.code]}\n\n## ${l.consumerDispute}\n\n${l.dispute}\n\n${related(appKey, app, lang.code)}`;
+  const exactakeGerman = appKey === 'exactake' && lang.code === 'de';
+  const [country, emailLabel, phoneLabel] = exactakeGerman
+    ? ['Deutschland', 'E-Mail', 'Telefon']
+    : lang.code === 'fr' ? ['Allemagne', 'E-mail', 'Téléphone'] : ['Germany', 'Email', 'Phone'];
+  const providerInfo = exactakeGerman ? 'Angaben nach § 5 DDG für dieses App-Angebot.' : copyFor('appProviderInfo', lang.code);
+  const additionalLines = appKey === 'exactake' ? exactakeImpressumLines[lang.code] : [];
+  const legalInfo = [businessIdLines[lang.code], ...additionalLines].join('\n\n');
+  return `${frontmatter({ title, docId: `${appKey}-impressum`, docType: l.impressumTitle, appName: app.name, lang, permalink: `/${appKey}/impressum.${lang.code}/`, redirects: docRedirects(appKey, 'impressum', lang.code) })}\n# ${title}\n\n${l.lastUpdated}: ${l.date}\n\n## ${l.controller}\n\nTimon Polley<br>\nGutenbergstraße 5<br>\n51469 Bergisch Gladbach<br>\n${country}\n\n${emailLabel}: [dev@timonply.com](mailto:dev@timonply.com)<br>\n${phoneLabel}: +49 178 9702884\n\n## ${l.providerInfo}\n\n${providerInfo}\n\n${legalInfo}\n\n## ${l.consumerDispute}\n\n${l.dispute}\n\n${related(appKey, app, lang.code)}`;
 }
 
 function generalImpressum(lang) {
@@ -731,10 +754,20 @@ function generalImpressum(lang) {
 }
 
 function generateAppDocuments(key, app, lang) {
-  file(`${key}/privacy.${lang.code}.md`, privacyDoc(key, app, lang));
-  file(`${key}/terms.${lang.code}.md`, termsDoc(key, app, lang));
+  for (const [doc, generated] of [['privacy', privacyDoc], ['terms', termsDoc], ['deletion', deletionDoc]]) {
+    const output = `${key}/${doc}.${lang.code}.md`;
+    const source = join(root, 'content', output);
+    if (key === 'exactake' && existsSync(source)) {
+      const docType = tr[lang.code][`${doc}Title`];
+      const title = titleFor(lang.code, docType, app.name);
+      const header = frontmatter({ title, docId: `${key}-${doc}`, docType, appName: app.name, lang, permalink: `/${key}/${doc}.${lang.code}/`, redirects: docRedirects(key, doc, lang.code) });
+      const body = readFileSync(source, 'utf8').trimEnd();
+      file(output, `${header}\n# ${title}\n\n${body}\n\n${related(key, app, lang.code)}`);
+    } else {
+      file(output, generated(key, app, lang));
+    }
+  }
   file(`${key}/accessibility.${lang.code}.md`, accessibilityDoc(key, app, lang));
-  file(`${key}/deletion.${lang.code}.md`, deletionDoc(key, app, lang));
   file(`${key}/impressum.${lang.code}.md`, appImpressum(key, app, lang));
   if (app.csae) file(`${key}/csae.${lang.code}.md`, csaeDoc(key, app, lang));
 }

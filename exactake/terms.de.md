@@ -14,59 +14,61 @@ redirect_from:
 ---
 # Nutzungsbedingungen für Exactake
 
-Zuletzt aktualisiert: 23. Juni 2026
+Stand: Dezember 2026 · Version terms-de-v1
 
-## 1. Nutzungsbedingungen
+## 1. Anbieter und Geltung
 
-Mit dem Herunterladen, Aufrufen oder Nutzen der App stimmen Sie diesen Bedingungen zu. Wenn Sie nicht zustimmen, nutzen Sie die App nicht.
+Exactake wird angeboten von Timon Polley, Gutenbergstraße 5, 51469 Bergisch Gladbach („wir"). Diese Bedingungen gelten für die Nutzung der App Exactake und der zugehörigen Webdienste (Berichtslinks, Konto, Coaching). Wie wir mit Daten umgehen, steht in der Datenschutzerklärung.
 
-Timon Polley, Gutenbergstraße 5, 51469 Bergisch Gladbach, Deutschland. E-Mail: [dev@timonply.com](mailto:dev@timonply.com).
+## 2. Was Exactake ist
 
-## 2. Produktumfang
+Exactake ist eine App zum Erfassen und Planen von Ernährung, Training und Körperwerten. **Exactake ist kein Medizinprodukt** und ersetzt keine ärztliche oder ernährungsfachliche Beratung. Nährwerte, Ziele und Grenzen beruhen auf allgemeinen Referenzwerten und Lebensmitteldaten und können von der Wirklichkeit abweichen. Entscheidungen über deine Gesundheit triffst du selbst, bei Bedarf mit einer Fachperson.
 
-Ein lokal ausgerichteter Ernährungstracker mit Lebensmittelerfassung, Nährwertschätzungen, Körpermetriken, Quellenvertrauen, Exporten, lokaler Löschung und nutzerinitiierter Lebensmitteldatenabfrage.
+## 3. Nutzung ohne und mit Konto
 
-Die App dient nur persönlicher Information, Organisation oder Wellness-Unterstützung. Sie ist kein Medizinprodukt, Diagnose-, Behandlungs- oder Notfalldienst und ersetzt keine professionelle Beratung.
+- Die App ist ohne Konto nutzbar. Deine Einträge liegen dann auf deinem Gerät; für ihre Sicherung bist du selbst verantwortlich (zum Beispiel über die Sicherungsfunktion der App).
+- Ein Konto ist freiwillig und ab 16 Jahren möglich. Gib eine eigene, erreichbare E-Mail-Adresse an und halte dein Passwort geheim.
+- Die Nutzung ist derzeit kostenlos. Ein Anspruch auf bestimmte Funktionen oder ständige Verfügbarkeit der Webdienste besteht nicht; wir bemühen uns um einen zuverlässigen Betrieb und kündigen größere Änderungen an.
 
-## 3. Verantwortung der Nutzer
+## 4. Alter
 
-Sie sind dafür verantwortlich, Einträge, Einstellungen, geteilte Inhalte, Mengen, Termine, Berechtigungen und Ergebnisse zu prüfen, bevor Sie sich darauf verlassen.
+Exactake ist für Menschen ab 13 Jahren gedacht. Konto, Synchronisierung, Coaching, Berichtslinks und freiwillige Messfunktionen stehen ab 16 Jahren zur Verfügung. Wenn du noch nicht volljährig bist, nutze die App mit Wissen und Einverständnis deiner Eltern.
 
-## 4. Konten, Inhalte und Sicherheit
+## 5. Coaching und Teilen
 
-Die aktuelle Version bietet kein App-Konto. Lokale Daten, Backups und Exportdateien liegen in Ihrer Verantwortung.
+- Coaching ist eine Verbindung zwischen dir und einer Person, die dich coacht. Wir stellen nur die Technik bereit und sind nicht Partei einer Vereinbarung zwischen euch (zum Beispiel über Bezahlung oder Inhalte des Coachings).
+- Wer Daten oder Berichtslinks teilt, entscheidet selbst, mit wem. Teile nur, was du teilen willst.
+- Als Coach nutzt du freigegebene Daten nur für das Coaching dieser Person, gibst sie nicht weiter und hältst die für dich geltenden Datenschutzpflichten ein.
 
+## 6. Deine Inhalte und Regeln
 
+- Deine Einträge, Fotos und Nachrichten gehören dir. Du räumst uns nur die Rechte ein, die wir brauchen, um sie für dich zu speichern, zu synchronisieren und an die von dir gewählten Empfänger zu übermitteln.
+- Lade keine Inhalte hoch, die Rechte anderer verletzen oder rechtswidrig sind, und keine Fotos anderer Personen ohne deren Einverständnis.
+- Belästige niemanden über Coaching-Nachrichten. Greife nicht in die technischen Dienste ein (zum Beispiel durch automatisierte Massenabfragen oder Umgehung von Sicherheitsprüfungen).
+- Rechtswidrige Inhalte (zum Beispiel in Coaching-Nachrichten oder -Fotos) kannst du an dev@timonply.com melden, mit Fundstelle und Begründung. Wir prüfen jede Meldung und teilen das Ergebnis mit. Zentrale Kontaktstelle für Behörden und Nutzer nach Art. 11, 12 DSA ist dieselbe Adresse (Deutsch, Englisch).
+- Bei Verstößen können wir Inhalte entfernen und das Konto sperren. Wir begründen das (Art. 17 DSA), außer bei Spam oder wenn eine Behörde es untersagt.
 
-## 5. Käufe, Abonnements und Werbung
+## 7. Daten Dritter in der App
 
-Preise, Verlängerungen, Kündigung, Erstattung und Wiederherstellung werden vor dem Kauf durch die jeweilige Store- oder Zahlungsoberfläche angezeigt. Bezahlte Funktionen dürfen nicht missbraucht, übertragen oder umgangen werden.
+Lebensmitteldaten stammen unter anderem aus dem Bundeslebensmittelschlüssel (Max Rubner-Institut, CC BY 4.0) und aus Open Food Facts (ODbL). Rezeptfotos stammen von den in der App genannten Urhebern. Die Lizenzen stehen unter Einstellungen → Daten & Datenschutz → Lizenzen.
 
-Wenn Sie die App über den Apple App Store oder Google Play installieren, gelten zusätzlich die jeweiligen Store-Bedingungen, Abrechnungs-, Kündigungs-, Erstattungs- und Abonnementregeln.
+## 8. Haftung
 
-## 6. Drittanbieter und Datenquellen
+1. Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit, bei Verletzung von Leben, Körper oder Gesundheit, nach dem Produkthaftungsgesetz und soweit wir eine Garantie übernommen haben.
+2. Bei leichter Fahrlässigkeit haften wir nur bei Verletzung einer wesentlichen Vertragspflicht, deren Erfüllung die ordnungsgemäße Nutzung erst ermöglicht und auf deren Einhaltung du vertrauen darfst, und begrenzt auf den vorhersehbaren, typischen Schaden.
+3. Im Übrigen ist die Haftung ausgeschlossen.
 
-Open Food Facts für nutzerinitiierte, nicht zwischengespeicherte Barcode-Abfragen; Apple App Store und Google Play, falls zukünftige Store-Käufe aktiviert werden. Der aktuelle lokale Umfang vermeidet ansonsten entfernte Exactake-Verarbeiter.
+## 9. Kündigung
 
-Lebensmittel- und Nährwertdaten von Drittanbietern können unvollständig, veraltet oder falsch sein. Prüfen Sie Quellen, Labels, Mengen und Unsicherheiten selbst.
-
-## 7. Verfügbarkeit und Änderungen
-
-Funktionen können geändert, eingeschränkt, unterbrochen oder entfernt werden. Lokale, Store-, Netzwerk- und Drittanbieterbedingungen können die Verfügbarkeit beeinflussen.
-
-## 8. Gewährleistung und Haftung
-
-Nichts in diesen Bedingungen beschränkt die Haftung für Vorsatz, grobe Fahrlässigkeit, Verletzung von Leben, Körper oder Gesundheit oder eine gesetzlich nicht beschränkbare Haftung. Zwingende Verbraucherrechte bleiben unberührt.
-
-## 9. Anwendbares Recht und Streitbeilegung
-
-Diese Bedingungen unterliegen deutschem Recht, unbeschadet zwingender Verbraucherschutzrechte in Ihrem Wohnsitzland.
-
-Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle nach dem VSBG teilzunehmen.
+Du kannst dein Konto jederzeit in der App oder per E-Mail an dev@timonply.com löschen und die App deinstallieren. Wir können das Konto mit einer Frist von vier Wochen kündigen, aus wichtigem Grund (insbesondere bei schweren Verstößen nach Abschnitt 6) auch fristlos. Vor einer Einstellung von Webdiensten informieren wir rechtzeitig, damit du deine Daten exportieren kannst.
 
 ## 10. Änderungen
 
-Wir können dieses Dokument aktualisieren, wenn sich App, Rechtslage oder Store-Offenlegungspflichten ändern. Das Datum oben zeigt die aktuelle Version.
+Wir können diese Bedingungen ändern, wenn sich die App, die Rechtslage oder die Dienste ändern. Über wesentliche Änderungen informieren wir dich in der App vorab. Änderungen, die deine Rechte erheblich einschränken, gelten nur mit deiner Zustimmung.
+
+## 11. Schlussbestimmungen
+
+Es gilt deutsches Recht. Wenn du Verbraucher mit gewöhnlichem Aufenthalt in einem anderen Staat bist, bleiben dir die zwingenden Verbraucherschutzvorschriften dieses Staates erhalten. Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
 
 ## Verwandte öffentliche Pfade
 

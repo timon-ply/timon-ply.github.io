@@ -32,6 +32,10 @@ Información del proveedor conforme al § 5 DDG para esta oferta de app. Tambié
 
 Número de identificación a efectos del IVA, conforme al § 27a UStG: DE460704313
 
+Responsable del contenido periodístico y editorial conforme al § 18.2 MStV: Timon Polley, con la dirección indicada arriba.
+
+Punto de contacto único para autoridades y usuarios conforme a los arts. 11 y 12 del DSA: dev@timonply.com (alemán e inglés).
+
 ## Resolución de litigios de consumo
 
 No estamos dispuestos ni obligados a participar en procedimientos de resolución de litigios ante una junta arbitral de consumo conforme a la ley alemana VSBG.

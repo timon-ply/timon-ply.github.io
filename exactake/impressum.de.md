@@ -21,16 +21,20 @@ Zuletzt aktualisiert: 23. Juni 2026
 Timon Polley<br>
 Gutenbergstraße 5<br>
 51469 Bergisch Gladbach<br>
-Germany
+Deutschland
 
-Email: [dev@timonply.com](mailto:dev@timonply.com)<br>
-Phone: +49 178 9702884
+E-Mail: [dev@timonply.com](mailto:dev@timonply.com)<br>
+Telefon: +49 178 9702884
 
 ## Anbieterinformationen
 
-Angaben nach § 5 DDG für dieses App-Angebot. Die allgemeine Impressumsseite ist ebenfalls verfügbar.
+Angaben nach § 5 DDG für dieses App-Angebot.
 
 Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE460704313
+
+Verantwortlich für journalistisch-redaktionelle Inhalte nach § 18 Abs. 2 MStV: Timon Polley, Anschrift wie oben.
+
+Zentrale Kontaktstelle nach Art. 11 und 12 DSA für Behörden und Nutzer: dev@timonply.com (Deutsch, Englisch).
 
 ## Verbraucherstreitbeilegung
 

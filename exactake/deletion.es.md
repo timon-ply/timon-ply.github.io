@@ -14,23 +14,34 @@ redirect_from:
 ---
 # Eliminación y controles de datos de Exactake
 
-Última actualización: 23 de junio de 2026
+Exactake de Timon Polley
 
-## Método principal
+Esta traducción es informativa; prevalece la versión alemana.
 
-Exactake no ofrece actualmente una cuenta de app ni sincronización en la nube. No hay una cuenta remota que eliminar; use los controles de eliminación/restablecimiento de la app, los controles de almacenamiento del sistema operativo o desinstale la app para retirar datos locales del dispositivo.
+## Elimina tu cuenta {#delete-account}
 
-## Controles dentro de la app
+**En la app:** Ajustes → Cuenta y sincronización → Eliminar cuenta. Vuelve a iniciar sesión para confirmar.
 
-Use las funciones de exportación, importación, restablecimiento o eliminación en los ajustes cuando estén disponibles. Los archivos exportados pueden contener datos sensibles y deben guardarse de forma segura.
+**Sin la app:** escribe a dev@timonply.com con el asunto «Eliminar cuenta» **desde la dirección de correo de tu cuenta**. Eliminaremos la cuenta en el plazo de un mes y te lo confirmaremos por correo electrónico. Si la solicitud llega desde otra dirección, primero enviaremos una solicitud de confirmación a la dirección de la cuenta.
 
-## Solicitud manual
+## Qué eliminamos
 
-Si no puede usar los controles dentro de la app, contacte con dev@timonply.com desde el correo asociado a la cuenta cuando corresponda. Podemos necesitar una verificación razonable antes de actuar.
+- tu cuenta (dirección de correo electrónico, ID de cuenta, datos de inicio de sesión);
+- la copia en la nube de tus datos sincronizados (planes de comidas, rutinas de entrenamiento, ajustes de nutrición);
+- vínculos de coaching, datos compartidos, check-ins, mensajes y fotos.
 
-## Excepciones de conservación
+## Qué se conserva
 
-Algunos datos pueden conservarse cuando sea necesario por seguridad, prevención de fraude, facturación, obligaciones legales, pruebas, resolución de disputas, reportes de abuso o derechos de otros usuarios. Los datos que ya no sean necesarios se eliminan o anonimizan.
+- **Los datos de tu teléfono** no se eliminan a distancia. Elimínalos en Ajustes → Datos y privacidad o desinstala la app.
+- **Los enlaces a informes** no están vinculados a tu cuenta. Revócalos en la app. Si no lo haces, caducan al cabo de 7 días y se elimina el contenido cifrado. Se conserva un identificador sin contenido para que la dirección nunca se vuelva a utilizar.
+- **Tu coach** conserva lo que haya anotado o guardado fuera de Exactake.
+- **En Google** (nuestro proveedor de servicios), los datos eliminados se borran de sus sistemas en un máximo de 180 días.
+
+## Elimina solo algunos datos
+
+Sin eliminar tu cuenta, puedes detener la sincronización (lo que elimina la copia en la nube), borrar check-ins individuales, dejar de compartir datos de coaching o revocar enlaces a informes, todo desde la app. Sin la app, puedes hacerlo por correo electrónico como se indica arriba.
+
+Más información: [Política de privacidad](https://timonply.com/exactake/privacy.en/) · [Aviso legal](https://timonply.com/exactake/impressum.en/)
 
 ## Rutas públicas relacionadas
 

@@ -14,59 +14,61 @@ redirect_from:
 ---
 # Terms of Service for Exactake
 
-Last Updated: June 23, 2026
+Last updated: December 2026 · Version terms-en-v1
 
-## 1. Terms of Service
+## 1. Provider and scope
 
-By downloading, accessing, or using the app, you agree to these Terms. If you do not agree, do not use the app.
+Exactake is provided by Timon Polley, Gutenbergstraße 5, 51469 Bergisch Gladbach, Germany ("we"). These terms apply to the Exactake app and its web services (report links, account, coaching). How we handle data is described in the privacy policy.
 
-Timon Polley, Gutenbergstrasse 5, 51469 Bergisch Gladbach, Germany. Email: [dev@timonply.com](mailto:dev@timonply.com).
+## 2. What Exactake is
 
-## 2. Product scope
+Exactake is an app for logging and planning nutrition, training and body measurements. **Exactake is not a medical device** and does not replace advice from a doctor or dietitian. Nutrient values, targets and limits are based on general reference values and food data and may differ from reality. You make decisions about your health yourself, with a professional where needed.
 
-A local-first nutrition tracker with food logging, nutrition estimates, body metrics, source confidence, exports, local deletion, and user-triggered food-data lookup.
+## 3. Use without and with an account
 
-The app is for personal information, organization, or wellness support only. It is not a medical device, diagnosis tool, treatment tool, emergency service, or substitute for professional advice.
+- The app works without an account. Your entries are then on your device; you are responsible for backing them up (for example with the app's backup feature).
+- An account is optional and available from age 16. Use your own reachable email address and keep your password secret.
+- Use is currently free of charge. There is no entitlement to particular features or to constant availability of the web services; we aim for reliable operation and announce major changes.
 
-## 3. User responsibility
+## 4. Age
 
-You are responsible for checking entries, settings, shared content, quantities, dates, permissions, and results before relying on them.
+Exactake is meant for people aged 13 and over. Account, sync, coaching, report links and optional measurement features are available from age 16. If you are not yet an adult, use the app with your parents' knowledge and agreement.
 
-## 4. Accounts, content, and safety
+## 5. Coaching and sharing
 
-The current version does not provide an app account. Local data, backups, and exported files are your responsibility.
+- Coaching is a connection between you and a person who coaches you. We only provide the technology and are not a party to any agreement between you (for example about payment or the content of coaching).
+- Whoever shares data or report links decides with whom. Share only what you want to share.
+- As a coach, you use shared data only to coach that person, do not pass it on, and comply with the data protection obligations that apply to you.
 
+## 6. Your content and rules
 
+- Your entries, photos and messages belong to you. You grant us only the rights we need to store and sync them for you and to transmit them to the recipients you choose.
+- Do not upload content that infringes others' rights or is unlawful, and no photos of other people without their consent.
+- Do not harass anyone through coaching messages. Do not interfere with the technical services (for example through automated mass requests or bypassing security checks).
+- You can report unlawful content (for example in coaching messages or photos) to dev@timonply.com, stating where it is and why. We review every report and tell you the result. The same address is the single point of contact for authorities and users under Art. 11 and 12 DSA (German, English).
+- In case of violations we may remove content and suspend the account. We give reasons (Art. 17 DSA), except for spam or where an authority prohibits it.
 
-## 5. Purchases, subscriptions, and ads
+## 7. Third-party data in the app
 
-Prices, renewal, cancellation, refunds, and restore options are shown before purchase by the applicable store or payment interface. Paid features must not be abused, transferred, or bypassed.
+Food data comes, among others, from the German Nutrient Database Bundeslebensmittelschlüssel (Max Rubner-Institut, CC BY 4.0) and Open Food Facts (ODbL). Recipe photos come from the creators named in the app. Licences are listed under Settings → Data & privacy → Licences.
 
-If you install the app through Apple App Store or Google Play, the applicable store terms, billing, cancellation, refund, and subscription-management rules also apply.
+## 8. Liability
 
-## 6. Third-party services and data sources
+1. We are liable without limitation for intent and gross negligence, for injury to life, body or health, under the German Product Liability Act and where we have given a guarantee.
+2. For slight negligence we are liable only for breach of an essential contractual obligation, the fulfilment of which makes proper use possible in the first place and on which you may rely, limited to the foreseeable, typical damage.
+3. Otherwise liability is excluded.
 
-Open Food Facts for user-triggered uncached barcode lookup; Apple App Store and Google Play if future store purchases are enabled. Current local-first scope otherwise avoids remote Exactake processors.
+## 9. Termination
 
-Third-party food and nutrition data can be incomplete, outdated, or wrong. Review sources, labels, quantities, and uncertainty yourself.
-
-## 7. Availability and changes
-
-Features may change, be limited, interrupted, or removed. Local, store, network, and third-party conditions can affect availability.
-
-## 8. Warranty and liability
-
-Nothing in these Terms limits liability for intent, gross negligence, injury to life, body, or health, or any liability that cannot legally be limited. Mandatory consumer rights remain unaffected.
-
-## 9. Governing law and dispute resolution
-
-These Terms are governed by German law, without prejudice to mandatory consumer-protection rights in your country of residence.
-
-We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board under the German Consumer Dispute Resolution Act (VSBG).
+You can delete your account at any time in the app or by email to dev@timonply.com and uninstall the app. We may terminate the account with four weeks' notice, or without notice for good cause (in particular serious violations under section 6). Before discontinuing web services we inform you in good time so that you can export your data.
 
 ## 10. Changes
 
-We may update this document when the app, legal requirements, or store disclosure requirements change. The date at the top shows the current version.
+We may change these terms if the app, the law or the services change. We inform you of material changes in the app in advance. Changes that significantly limit your rights apply only with your consent.
+
+## 11. Final provisions
+
+German law applies. If you are a consumer habitually resident in another country, you keep the mandatory consumer protection rules of that country. We are neither willing nor obliged to take part in dispute resolution proceedings before a consumer arbitration board.
 
 ## Related public paths
 
