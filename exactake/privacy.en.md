@@ -25,7 +25,7 @@ Last updated: December 2026 · Version privacy-en-v1
 
 ## 2. Controller and contact
 
-Timon Polley Gutenbergstraße 5 51469 Bergisch Gladbach Germany Email: dev@timonply.com
+Timon Polley, Gutenbergstraße 5, 51469 Bergisch Gladbach, Germany, email: dev@timonply.com
 
 ## 3. Data on your device
 

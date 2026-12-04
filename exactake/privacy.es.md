@@ -27,7 +27,7 @@ Esta traducción es informativa; prevalece la versión alemana.
 
 ## 2. Responsable del tratamiento y contacto
 
-Timon Polley Gutenbergstraße 5 51469 Bergisch Gladbach Alemania Correo electrónico: dev@timonply.com
+Timon Polley, Gutenbergstraße 5, 51469 Bergisch Gladbach, Alemania, correo electrónico: dev@timonply.com
 
 ## 3. Datos en tu dispositivo
 

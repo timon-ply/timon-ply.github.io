@@ -25,7 +25,7 @@ Stand: Dezember 2026 · Version privacy-de-v1
 
 ## 2. Verantwortlicher und Kontakt
 
-Timon Polley Gutenbergstraße 5 51469 Bergisch Gladbach Deutschland E-Mail: dev@timonply.com
+Timon Polley, Gutenbergstraße 5, 51469 Bergisch Gladbach, Deutschland, E-Mail: dev@timonply.com
 
 ## 3. Daten auf deinem Gerät
 

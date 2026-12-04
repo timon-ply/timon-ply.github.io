@@ -11,7 +11,7 @@
 
 ## 2. データ管理者と連絡先
 
-Timon Polley Gutenbergstraße 5 51469 Bergisch Gladbach ドイツ メール：dev@timonply.com
+Timon Polley、Gutenbergstraße 5、51469 Bergisch Gladbach、ドイツ、メール：dev@timonply.com
 
 ## 3. 端末上のデータ
 
