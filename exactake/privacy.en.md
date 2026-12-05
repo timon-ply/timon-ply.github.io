@@ -14,12 +14,12 @@ redirect_from:
 ---
 # Privacy Policy for Exactake
 
-Last updated: December 2026 · Version privacy-en-v1
+Last updated: December 2026 · Version privacy-en-v2
 
 ## 1. In short
 
 - Exactake works without an account. What you enter is stored by the app on your device. We do not see this data.
-- Data leaves your device only when you use a feature for it: account and sync, coaching, report links, barcode lookup, sharing to another app and – only if you agree – crash reports and usage measurement.
+- Data leaves your device only when you use a feature for it: account and sync, coaching, report links, barcode lookup, recipe from a link, sharing to another app and – only if you agree – crash reports and usage measurement.
 - We store health data in the cloud only with your explicit consent. You can withdraw it at any time.
 - We show no ads and sell no data.
 
@@ -103,15 +103,17 @@ You can share a progress report as a link. The app encrypts the report on your d
 When you connect Exactake to Health Connect:
 
 - **Read:** steps, active calories and completed workouts for your activity overview.
-- **Write (only if you turn it on):** the meals you ate, with calories and nutrients.
+- **Write (only if you turn it on):** the meals you ate, with calories and nutrients; workouts you completed in Exactake, with type, start, end and title, and calories only if you entered them yourself. If you change or delete a workout in Exactake, the app changes or deletes it in Health Connect too.
 
-Exactake stores this data on your device; it is also included in backup files you create. Exactake does not send Health Connect data to our servers, AI services or analytics services and does not use it for advertising. Other apps can read what Exactake writes to Health Connect only with your own permission. You control access in Health Connect.
+Exactake stores this data on your device; it is also included in backup files you create. Exactake does not send Health Connect data to our servers, AI services or analytics services and does not use it for advertising. Other apps can read what Exactake writes to Health Connect only with your own permission. You control access in Health Connect. What Exactake has already written to Health Connect stays there, even if you turn writing off or delete all data in Exactake. You can delete it in Health Connect.
 
-## 10. Barcode lookup at Open Food Facts
+## 10. Lookups at Open Food Facts and recipe websites
 
 When you scan a barcode the app does not know, it queries the free database Open Food Facts (Open Food Facts, France) directly. Only the barcode and, for technical reasons, your IP address are transmitted. The request identifies the app by name and our contact address, not you. Open Food Facts' privacy policy applies to their processing (https://world.openfoodfacts.org/privacy).
 
 The app reads barcodes with Google ML Kit on the device; the camera image does not leave the device for this. ML Kit may send technical usage and performance data to Google.
+
+**Recipe from a link:** When you paste a recipe link, the app loads that page, and the recipe image if there is one, directly from the website. For technical reasons the website receives your IP address and the requested address. The app sends no cookies and no information about you. Exactake receives neither the link nor the content. The website's own privacy policy applies to its processing. The app stores the imported recipe on your device, with its source.
 
 ## 11. AI help through your own AI app
 
@@ -121,9 +123,9 @@ AI help creates a request that **you** hand over to an AI app of your choice (fo
 
 Both are off until you turn each one on.
 
-**Crash reports (Firebase Crashlytics):** when the app crashes, a report is sent with the error type, stack trace (program lines), device model, Android version, app version, language and a random installation identifier. Error message texts are removed first. Without consent a report stays on the device and is deleted; after a crash the app may ask you once whether to send that one report.
+**Crash reports (Firebase Crashlytics):** when the app crashes, a report is sent with the error type, stack trace (program lines), device model, Android version, app version, language, free memory and storage, screen orientation, the names of the screens and event types just before the crash, and a random installation identifier. Error message texts are removed first; only known technical messages from the app framework remain, with numbers masked. Without consent a report stays on the device and is deleted; after a crash the app may ask you once whether to send that one report.
 
-**Usage measurement (Google Analytics for Firebase):** the app sends which areas you open and which kinds of actions you take (for example "entry saved by barcode, 5 to 10 seconds"), with a random app instance identifier, device model, Android version and app version. **Never sent:** what you eat, amounts, nutrients, targets, body data, health or life stage details, Health Connect data, AI request contents, names or email address. We do not link measurement to your account. The advertising ID is not collected and data is not used for advertising.
+**Usage measurement (Google Analytics for Firebase):** the app sends which areas you open and which kinds of actions you take (for example "entry saved by barcode, 5 to 10 seconds"), with a random app instance identifier, device model, Android version and app version. Google derives a rough country and region from the IP address; according to Google, Google Analytics does not store the IP address. **Never sent:** what you eat, amounts, nutrients, targets, body data, health or life stage details, Health Connect data, AI request contents, names or email address. We do not link measurement to your account. The advertising ID is not collected and data is not used for advertising.
 
 - **Purpose:** find and fix errors; understand which features are used and where logging takes too long.
 - **Legal basis:** your consent, Art. 6(1)(a) GDPR and Section 25(1) TDDDG.
@@ -142,7 +144,7 @@ We use Google as a processor (Google Ireland Limited, Gordon House, Barrow Stree
 - **Firebase Hosting:** report link web page (section 8)
 - **Firebase Crashlytics, Google Analytics for Firebase:** crash reports, usage measurement (section 12)
 
-Other recipients are only those you choose yourself: your coach, people with your report link, the app you share something to, Health Connect, your calendar and the app "MarktPlan" by the same provider when you transfer a shopping list there. Open Food Facts receives the barcode when you look one up (section 10).
+Other recipients are only those you choose yourself: your coach, people with your report link, the app you share something to, Health Connect, your calendar and the app "MarktPlan" by the same provider when you transfer a shopping list there. Open Food Facts receives the barcode when you look one up, and a recipe website receives the request for its page when you paste its link (section 10).
 
 ## 14. Children and teenagers
 

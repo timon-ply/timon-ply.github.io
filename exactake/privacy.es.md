@@ -14,14 +14,14 @@ redirect_from:
 ---
 # Política de Privacidad de Exactake
 
-Última actualización: diciembre de 2026 · Versión privacy-es-v1
+Última actualización: diciembre de 2026 · Versión privacy-es-v2
 
 Esta traducción es informativa; prevalece la versión alemana.
 
 ## 1. En resumen
 
 - Exactake funciona sin cuenta. La app guarda en tu dispositivo lo que introduces. No vemos esos datos.
-- Los datos solo salen de tu dispositivo cuando usas una función que lo requiere: cuenta y sincronización, coaching, enlaces a informes, búsqueda por código de barras, compartir con otra app y, solo si das tu consentimiento, informes de fallos y medición del uso.
+- Los datos solo salen de tu dispositivo cuando usas una función que lo requiere: cuenta y sincronización, coaching, enlaces a informes, búsqueda por código de barras, receta desde un enlace, compartir con otra app y, solo si das tu consentimiento, informes de fallos y medición del uso.
 - Solo guardamos datos de salud en la nube con tu consentimiento explícito. Puedes retirarlo en cualquier momento.
 - No mostramos anuncios ni vendemos datos.
 
@@ -105,15 +105,17 @@ Puedes compartir un informe de progreso mediante un enlace. La app cifra el info
 Cuando conectas Exactake con Health Connect:
 
 - **Lectura:** pasos, calorías activas y entrenamientos completados para tu resumen de actividad.
-- **Escritura (solo si la activas):** las comidas que has hecho, con sus calorías y nutrientes.
+- **Escritura (solo si la activas):** las comidas que has hecho, con sus calorías y nutrientes; los entrenamientos que completas en Exactake, con tipo, inicio, fin y título, y las calorías solo si las introduces tú. Si cambias o eliminas un entrenamiento en Exactake, la app también lo cambia o lo elimina en Health Connect.
 
-Exactake guarda estos datos en tu dispositivo y los incluye en los archivos de copia de seguridad que creas. Exactake no envía datos de Health Connect a nuestros servidores ni a servicios de IA o de análisis, ni los usa para publicidad. Otras apps solo pueden leer lo que Exactake escribe en Health Connect si tú les das permiso. Tú controlas el acceso en Health Connect.
+Exactake guarda estos datos en tu dispositivo y los incluye en los archivos de copia de seguridad que creas. Exactake no envía datos de Health Connect a nuestros servidores ni a servicios de IA o de análisis, ni los usa para publicidad. Otras apps solo pueden leer lo que Exactake escribe en Health Connect si tú les das permiso. Tú controlas el acceso en Health Connect. Lo que Exactake ya ha escrito en Health Connect permanece allí, aunque desactives la escritura o elimines todos los datos en Exactake. Puedes eliminarlo en Health Connect.
 
-## 10. Búsqueda por código de barras en Open Food Facts
+## 10. Consultas a Open Food Facts y a webs de recetas
 
 Cuando escaneas un código de barras que la app no conoce, esta consulta directamente la base de datos gratuita Open Food Facts (Open Food Facts, Francia). Solo se transmiten el código de barras y, por motivos técnicos, tu dirección IP. En la solicitud se indica el nombre de la app y nuestra dirección de contacto, sin identificarte. Al tratamiento de Open Food Facts se le aplica su política de privacidad (https://world.openfoodfacts.org/privacy).
 
 La app lee los códigos de barras con Google ML Kit en el dispositivo. Para ello, la imagen de la cámara no sale del dispositivo. ML Kit puede enviar a Google datos técnicos de uso y rendimiento.
+
+**Receta desde un enlace:** si pegas el enlace de una receta, la app carga esa página y, si la hay, la imagen de la receta directamente desde la web. Por motivos técnicos, la web recibe tu dirección IP y la dirección solicitada. La app no envía cookies ni información sobre ti. Exactake no recibe ni el enlace ni el contenido. Al tratamiento que haga la web se le aplica su propia política de privacidad. La app guarda la receta importada en tu dispositivo, indicando su fuente.
 
 ## 11. Ayuda con IA a través de tu propia app de IA
 
@@ -123,9 +125,9 @@ La ayuda con IA genera una solicitud que **tú** envías a la app de IA que elij
 
 Ambas funciones están desactivadas hasta que actives cada una por separado.
 
-**Informes de fallos (Firebase Crashlytics):** si la app se cierra por un fallo, se envía un informe con el tipo de error, la traza de ejecución (líneas del programa), el modelo del dispositivo, la versión de Android, la versión de la app, el idioma y un identificador aleatorio de instalación. Se elimina antes el texto de los mensajes de error. Sin tu consentimiento, el informe permanece en el dispositivo y se elimina. Tras un fallo, la app puede preguntarte una sola vez si quieres enviar ese informe.
+**Informes de fallos (Firebase Crashlytics):** si la app se cierra por un fallo, se envía un informe con el tipo de error, la traza de ejecución (líneas del programa), el modelo del dispositivo, la versión de Android, la versión de la app, el idioma, la memoria y el almacenamiento libres, la orientación de la pantalla, los nombres de las pantallas y los tipos de eventos justo antes del fallo y un identificador aleatorio de instalación. Se elimina antes el texto de los mensajes de error; solo se conservan mensajes técnicos conocidos del framework de la app, con los números ocultos. Sin tu consentimiento, el informe permanece en el dispositivo y se elimina. Tras un fallo, la app puede preguntarte una sola vez si quieres enviar ese informe.
 
-**Medición del uso (Google Analytics for Firebase):** la app envía información sobre qué secciones abres y qué tipos de acciones realizas (por ejemplo, «registro guardado mediante código de barras, de 5 a 10 segundos»), junto con un identificador aleatorio de la instancia de la app, el modelo del dispositivo, la versión de Android y la versión de la app. **Nunca se envían:** los alimentos que consumes, las cantidades, los nutrientes, los objetivos, los datos corporales, los datos de salud o de la etapa vital, los datos de Health Connect, el contenido de las solicitudes a la IA, los nombres ni la dirección de correo electrónico. No vinculamos la medición a tu cuenta. No se recoge el identificador publicitario ni se usan datos para publicidad.
+**Medición del uso (Google Analytics for Firebase):** la app envía información sobre qué secciones abres y qué tipos de acciones realizas (por ejemplo, «registro guardado mediante código de barras, de 5 a 10 segundos»), junto con un identificador aleatorio de la instancia de la app, el modelo del dispositivo, la versión de Android y la versión de la app. Google deduce de la dirección IP el país y la región de forma aproximada; según Google, Google Analytics no almacena la dirección IP. **Nunca se envían:** los alimentos que consumes, las cantidades, los nutrientes, los objetivos, los datos corporales, los datos de salud o de la etapa vital, los datos de Health Connect, el contenido de las solicitudes a la IA, los nombres ni la dirección de correo electrónico. No vinculamos la medición a tu cuenta. No se recoge el identificador publicitario ni se usan datos para publicidad.
 
 - **Finalidad:** detectar y corregir errores, saber qué funciones se usan y en qué casos se tarda demasiado en registrar datos.
 - **Base jurídica:** tu consentimiento, art. 6.1.a RGPD y § 25, apdo. 1, TDDDG.
@@ -144,7 +146,7 @@ Google actúa como encargado del tratamiento (Google Ireland Limited, Gordon Hou
 - **Firebase Hosting:** página web de los enlaces a informes (apartado 8)
 - **Firebase Crashlytics, Google Analytics for Firebase:** informes de fallos y medición del uso (apartado 12)
 
-Los demás destinatarios son solo los que tú elijas: tu coach, las personas que tengan tu enlace al informe, la app con la que compartas algo, Health Connect, tu calendario y la app «MarktPlan» del mismo proveedor cuando le transfieras una lista de la compra. Open Food Facts recibe el código de barras cuando lo buscas (apartado 10).
+Los demás destinatarios son solo los que tú elijas: tu coach, las personas que tengan tu enlace al informe, la app con la que compartas algo, Health Connect, tu calendario y la app «MarktPlan» del mismo proveedor cuando le transfieras una lista de la compra. Open Food Facts recibe el código de barras cuando lo buscas, y una web de recetas recibe la solicitud de su página cuando pegas su enlace (apartado 10).
 
 ## 14. Niños y adolescentes
 

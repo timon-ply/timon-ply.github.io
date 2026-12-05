@@ -14,12 +14,12 @@ redirect_from:
 ---
 # Datenschutzerklärung für Exactake
 
-Stand: Dezember 2026 · Version privacy-de-v1
+Stand: Dezember 2026 · Version privacy-de-v2
 
 ## 1. Kurz gesagt
 
 - Exactake funktioniert ohne Konto. Was du einträgst, speichert die App auf deinem Gerät. Wir sehen diese Daten nicht.
-- Daten verlassen dein Gerät nur, wenn du eine Funktion dafür benutzt: Konto und Synchronisierung, Coaching, Berichtslinks, Barcode-Abfrage, Teilen an eine andere App und – nur wenn du zustimmst – Absturzberichte und Nutzungsmessung.
+- Daten verlassen dein Gerät nur, wenn du eine Funktion dafür benutzt: Konto und Synchronisierung, Coaching, Berichtslinks, Barcode-Abfrage, Rezept aus einem Link, Teilen an eine andere App und – nur wenn du zustimmst – Absturzberichte und Nutzungsmessung.
 - Gesundheitsdaten speichern wir in der Cloud nur mit deiner ausdrücklichen Einwilligung. Du kannst sie jederzeit widerrufen.
 - Wir zeigen keine Werbung und verkaufen keine Daten.
 
@@ -103,15 +103,17 @@ Du kannst einen Fortschrittsbericht als Link teilen. Die App verschlüsselt den 
 Wenn du Exactake mit Health Connect verbindest:
 
 - **Lesen:** Schritte, aktive Kalorien und abgeschlossene Trainings für deine Aktivitätsübersicht.
-- **Schreiben (nur wenn du es einschaltest):** deine gegessenen Mahlzeiten mit Kalorien und Nährwerten.
+- **Schreiben (nur wenn du es einschaltest):** deine gegessenen Mahlzeiten mit Kalorien und Nährwerten; deine in Exactake abgeschlossenen Trainings mit Art, Start, Ende und Titel, Kalorien nur, wenn du sie selbst einträgst. Änderst oder löschst du ein Training in Exactake, ändert oder löscht die App es auch in Health Connect.
 
-Exactake speichert diese Daten auf deinem Gerät; sie sind auch in Sicherungsdateien enthalten, die du erstellst. Exactake sendet Daten aus Health Connect nicht an unsere Server, nicht an KI-Dienste und nicht an Analysedienste und nutzt sie nicht für Werbung. Andere Apps können, was Exactake in Health Connect schreibt, nur mit deiner eigenen Freigabe lesen. Den Zugriff steuerst du in Health Connect.
+Exactake speichert diese Daten auf deinem Gerät; sie sind auch in Sicherungsdateien enthalten, die du erstellst. Exactake sendet Daten aus Health Connect nicht an unsere Server, nicht an KI-Dienste und nicht an Analysedienste und nutzt sie nicht für Werbung. Andere Apps können, was Exactake in Health Connect schreibt, nur mit deiner eigenen Freigabe lesen. Den Zugriff steuerst du in Health Connect. Was Exactake schon in Health Connect geschrieben hat, bleibt dort, auch wenn du das Schreiben ausschaltest oder in Exactake alle Daten löschst. Du kannst es in Health Connect löschen.
 
-## 10. Barcode-Abfrage bei Open Food Facts
+## 10. Abfragen bei Open Food Facts und Rezeptseiten
 
 Wenn du einen Barcode scannst, den die App nicht kennt, fragt sie die freie Datenbank Open Food Facts (Open Food Facts, Frankreich) direkt ab. Dabei werden nur der Barcode und, technisch bedingt, deine IP-Adresse übertragen. Die Anfrage enthält als Absenderkennung den Namen der App und unsere Kontaktadresse, keine Angaben über dich. Für die Verarbeitung bei Open Food Facts gilt deren Datenschutzerklärung (https://world.openfoodfacts.org/privacy).
 
 Den Barcode liest die App mit Google ML Kit auf dem Gerät; das Kamerabild verlässt das Gerät dafür nicht. ML Kit kann technische Nutzungs- und Leistungsdaten an Google senden.
+
+**Rezept aus einem Link:** Wenn du einen Rezept-Link einfügst, lädt die App diese Seite und gegebenenfalls das Rezeptbild direkt von der Website. Dabei erhält die Website, technisch bedingt, deine IP-Adresse und die aufgerufene Adresse. Die App sendet keine Cookies und keine Angaben über dich. Exactake erhält weder den Link noch den Inhalt. Für die Verarbeitung bei der Website gilt deren Datenschutzerklärung. Das importierte Rezept speichert die App auf deinem Gerät mit Angabe der Quelle.
 
 ## 11. KI-Hilfe über deine eigene KI-App
 
@@ -121,9 +123,9 @@ Die KI-Hilfe erstellt einen Auftrag, den **du** an eine KI-App deiner Wahl über
 
 Beides ist ausgeschaltet, bis du es einzeln einschaltest.
 
-**Absturzberichte (Firebase Crashlytics):** Wenn die App abstürzt, wird ein Bericht gesendet mit Fehlerart, Ablaufspur (Programmzeilen), Gerätemodell, Android-Version, App-Version, Sprache und einer zufälligen Installationskennung. Fehlermeldungstexte werden vorher entfernt. Ohne Einwilligung bleibt ein Bericht auf dem Gerät und wird gelöscht; die App kann dich nach einem Absturz einmal fragen, ob du diesen einen Bericht senden willst.
+**Absturzberichte (Firebase Crashlytics):** Wenn die App abstürzt, wird ein Bericht gesendet mit Fehlerart, Ablaufspur (Programmzeilen), Gerätemodell, Android-Version, App-Version, Sprache, freiem Arbeits- und Speicherplatz, Bildschirmausrichtung, den Namen der zuletzt geöffneten Bildschirme und Ereignisarten sowie einer zufälligen Installationskennung. Fehlermeldungstexte werden vorher entfernt; nur bekannte technische Meldungen des App-Frameworks bleiben, mit unkenntlich gemachten Zahlen. Ohne Einwilligung bleibt ein Bericht auf dem Gerät und wird gelöscht; die App kann dich nach einem Absturz einmal fragen, ob du diesen einen Bericht senden willst.
 
-**Nutzungsmessung (Google Analytics for Firebase):** Die App sendet, welche Bereiche du öffnest und welche Arten von Aktionen du ausführst (zum Beispiel „Eintrag per Barcode gespeichert, Dauer 5 bis 10 Sekunden"), mit einer zufälligen App-Instanz-Kennung, Gerätemodell, Android-Version und App-Version. **Nie gesendet werden:** was du isst, Mengen, Nährstoffe, Ziele, Körperdaten, Angaben zur Gesundheit oder Lebensphase, Daten aus Health Connect, Inhalte von KI-Aufträgen, Namen oder E-Mail-Adresse. Wir verknüpfen die Messung nicht mit deinem Konto. Die Werbe-ID wird nicht erfasst, Daten werden nicht für Werbung genutzt.
+**Nutzungsmessung (Google Analytics for Firebase):** Die App sendet, welche Bereiche du öffnest und welche Arten von Aktionen du ausführst (zum Beispiel „Eintrag per Barcode gespeichert, Dauer 5 bis 10 Sekunden"), mit einer zufälligen App-Instanz-Kennung, Gerätemodell, Android-Version und App-Version. Google leitet aus der IP-Adresse grob Land und Region ab; Google Analytics speichert die IP-Adresse nach eigenen Angaben nicht. **Nie gesendet werden:** was du isst, Mengen, Nährstoffe, Ziele, Körperdaten, Angaben zur Gesundheit oder Lebensphase, Daten aus Health Connect, Inhalte von KI-Aufträgen, Namen oder E-Mail-Adresse. Wir verknüpfen die Messung nicht mit deinem Konto. Die Werbe-ID wird nicht erfasst, Daten werden nicht für Werbung genutzt.
 
 - **Zweck:** Fehler finden und beheben; verstehen, welche Funktionen genutzt werden und wo das Eintragen zu lange dauert.
 - **Rechtsgrundlage:** deine Einwilligung, Art. 6 Abs. 1 lit. a DSGVO und § 25 Abs. 1 TDDDG.
@@ -142,7 +144,7 @@ Wir setzen Google als Auftragsverarbeiter ein (Google Ireland Limited, Gordon Ho
 - **Firebase Hosting:** Webseite für Berichtslinks (Abschnitt 8)
 - **Firebase Crashlytics, Google Analytics for Firebase:** Absturzberichte, Nutzungsmessung (Abschnitt 12)
 
-Weitere Empfänger sind nur die, die du selbst wählst: dein Coach, Personen mit deinem Berichtslink, die App, an die du etwas teilst, Health Connect, dein Kalender und die App „MarktPlan" desselben Anbieters, wenn du eine Einkaufsliste dorthin überträgst. Open Food Facts erhält bei einer Barcode-Abfrage den Barcode (Abschnitt 10).
+Weitere Empfänger sind nur die, die du selbst wählst: dein Coach, Personen mit deinem Berichtslink, die App, an die du etwas teilst, Health Connect, dein Kalender und die App „MarktPlan" desselben Anbieters, wenn du eine Einkaufsliste dorthin überträgst. Open Food Facts erhält bei einer Barcode-Abfrage den Barcode, eine Rezeptseite den Abruf ihrer Seite, wenn du ihren Link einfügst (Abschnitt 10).
 
 ## 14. Kinder und Jugendliche
 
