@@ -12,13 +12,13 @@
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, rmSync, cpSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { APPS, DOC_ORDER, UI, HOME, SUPPORT } from '../site/copy.mjs';
+import { APPS, DOC_ORDER, LANGS, SITE_LANGS, STORES, UI, SUPPORT } from '../site/copy.mjs';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 const OUT = join(ROOT, 'dist');
 const RELATIVE = process.argv.includes('--relative');
 const APP_DIRS = ['', 'exactake', 'neonroutine', 'kalvenda', 'flatnest', 'wunschkiste'];
-const LANG_NAMES = { de: 'Deutsch', en: 'English', es: 'Español', fr: 'Français', ja: '日本語' };
+const LANG_NAMES = LANGS;
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -111,28 +111,38 @@ const siblings = (d) => docs.filter((x) => x.app === d.app && x.doc === d.doc).s
 const find = (app, doc, lang) => docs.find((x) => x.app === app && x.doc === doc && x.lang === lang);
 
 // ---- shared chrome -----------------------------------------------------
-const svg = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+// Icons: Lucide (ISC licence), inlined.
+const svg = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const SHIELD = '<path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/>';
 const ICON = {
-  privacy: svg('<path d="M12 3 5 6v5c0 4.5 2.9 8.3 7 10 4.1-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>'),
-  terms: svg('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'),
-  deletion: svg('<path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>'),
-  accessibility: svg('<circle cx="12" cy="5" r="1.6"/><path d="M5 9h14M12 9v5m0 0-3 6m3-6 3 6"/>'),
-  csae: svg('<path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.7 12 20 12 20z"/>'),
-  help: svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.300c-.7.4-1 .9-1 1.700M12 17v.01"/>'),
-  impressum: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'),
-  chevron: svg('<path d="m9 6 6 6-6 6"/>'),
-  back: svg('<path d="m15 6-6 6 6 6"/>'),
-  external: svg('<path d="M14 5h5v5M19 5l-8 8M11 6H6v12h12v-5"/>'),
-  mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>'),
-  copy: svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>'),
-  theme: svg('<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>'),
-  list: svg('<path d="M5 7h14M5 12h14M5 17h9"/>'),
+  privacy: svg(`${SHIELD}<path d="m9 12 2 2 4-4"/>`),
+  terms: svg('<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/>'),
+  deletion: svg('<path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><path d="M10 11v6"/><path d="M14 11v6"/>'),
+  accessibility: svg('<circle cx="16" cy="4" r="1"/><path d="m18 19 1-7-6 1"/><path d="m5 8 3-3 5.5 3-2.36 3.5"/><path d="M4.24 14.5a5 5 0 0 0 6.88 6"/><path d="M13.76 17.5a5 5 0 0 0-6.88-6"/>'),
+  csae: svg(`${SHIELD}<path d="M12 8v4"/><path d="M12 16h.01"/>`),
+  help: svg('<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/>'),
+  impressum: svg('<path d="M3 22h18"/><path d="M6 18v-7"/><path d="M10 18v-7"/><path d="M14 18v-7"/><path d="M18 18v-7"/><path d="m12 2 8 5H4z"/>'),
+  right: svg('<path d="m9 18 6-6-6-6"/>'),
+  left: svg('<path d="m15 18-6-6 6-6"/>'),
+  down: svg('<path d="m6 9 6 6 6-6"/>'),
+  external: svg('<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>'),
+  mail: svg('<rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/>'),
+  copy: svg('<rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>'),
+  globe: svg('<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>'),
+  sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
+  moon: svg('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
+  check: svg('<path d="M20 6 9 17l-5-5"/>'),
+  list: svg('<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>'),
+  close: svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'),
 };
 
-function shell({ from, lang, title, body, langs, canonical, app = '' }) {
-  const t = UI[lang] ?? UI.en;
-  const home = lang === 'de' ? '/de/' : '/';
-  const support = lang === 'de' ? '/de/support/' : '/support/';
+const siteLang = (lang) => (SITE_LANGS.includes(lang) ? lang : SITE_LANGS[0]);
+const sitePath = (lang, sub = '/') => (siteLang(lang) === SITE_LANGS[0] ? '' : `/${siteLang(lang)}`) + sub;
+const media = (from, path) => link(from, `/media/${path}`);
+const appIcon = (from, app, size, cls = '') => `<img class="app-icon ${cls}" src="${media(from, `icons/${app.id}.png`)}" alt="" width="${size}" height="${size}" style="view-transition-name: icon-${app.id}">`;
+
+function shell({ from, lang, title, description = '', body, langs, canonical, app = '', nav = '' }) {
+  const t = { ...UI.en, ...UI[lang] };
   const imprint = find('', 'impressum', lang) ?? find(app, 'impressum', lang) ?? find('', 'impressum', 'en');
   const sitePrivacy = find('', 'privacy', lang) ?? find('', 'privacy', 'en');
   const L = (to) => link(from, to);
@@ -142,25 +152,35 @@ function shell({ from, lang, title, body, langs, canonical, app = '' }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark light">
-<title>${esc(title)} – Timon Polley</title>
-${RELATIVE ? '' : `<link rel="canonical" href="https://timonply.com${canonical ?? from}">\n`}<link rel="icon" href="${L('/assets/favicon.svg')}" type="image/svg+xml">
+${description ? `<meta name="description" content="${esc(description)}">\n` : ''}<title>${esc(title)} – Timon Polley</title>
+${RELATIVE ? '' : `<link rel="canonical" href="https://timonply.com${canonical ?? from}">\n${langs.map((o) => `<link rel="alternate" hreflang="${o.lang}" href="https://timonply.com${o.href}">`).join('\n')}\n`}<link rel="icon" href="${L('/assets/favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="${L('/assets/site.css')}">
 <script src="${L('/assets/site.js')}"></script>
 </head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top">
-  <a class="brand" href="${L(home)}">Timon Polley</a>
-  <a class="top-link" href="${L(support)}">${t.contact}</a>
-  <nav class="seg" aria-label="${t.language}">${langs.map((o) => `<a href="${L(o.href)}" lang="${o.lang}" hreflang="${o.lang}" title="${LANG_NAMES[o.lang]}"${o.lang === lang ? ' aria-current="true"' : ''}>${o.lang.toUpperCase()}</a>`).join('')}</nav>
-  <button class="icon-btn" type="button" data-theme-toggle aria-label="${t.theme}">${ICON.theme}</button>
+  <div class="wrap top-row">
+    <a class="brand" href="${L(sitePath(lang))}">Timon Polley</a>
+    <nav class="top-nav" aria-label="Timon Polley">
+      <a href="${L(sitePath(lang))}"${nav === 'apps' ? ' aria-current="page"' : ''}>${t.apps}</a>
+      <a href="${L(sitePath(lang, '/support/'))}"${nav === 'contact' ? ' aria-current="page"' : ''}>${t.contact}</a>
+    </nav>
+    <details class="menu" data-menu>
+      <summary aria-label="${t.language}: ${LANGS[lang]}">${ICON.globe}<span class="menu-name">${LANGS[lang]}</span><span class="menu-code">${lang.toUpperCase()}</span>${ICON.down}</summary>
+      <ul>
+        ${langs.map((o) => `<li><a href="${L(o.href)}" lang="${o.lang}" hreflang="${o.lang}" data-lang-link${o.lang === lang ? ' aria-current="true"' : ''}>${LANGS[o.lang]}${o.lang === lang ? ICON.check : ''}</a></li>`).join('\n        ')}
+      </ul>
+    </details>
+    <button class="icon-btn" type="button" data-theme-toggle aria-label="${t.theme}"><span class="when-dark">${ICON.sun}</span><span class="when-light">${ICON.moon}</span></button>
+  </div>
 </header>
-<main id="main">
+<main id="main" class="wrap">
 ${body}
 </main>
 <footer class="foot">
-  <nav aria-label="${t.footer}">
-    <a href="${L(support)}">${t.contact}</a>
+  <nav class="wrap" aria-label="${t.footer}">
+    <a href="${L(sitePath(lang, '/support/'))}">${t.contact}</a>
     <a href="${L(imprint.permalink)}">${t.imprint}</a>
     <a href="${L(sitePrivacy.permalink)}">${t.sitePrivacy}</a>
   </nav>
@@ -171,9 +191,8 @@ ${body}
 }
 
 // ---- legal document page -------------------------------------------------
-function docPage(d) {
-  const t = UI[d.lang] ?? UI.en;
-  const from = d.permalink;
+function docPage(d, from = d.permalink) {
+  const t = { ...UI.en, ...UI[d.lang] };
   const blocks = [...d.blocks];
   let h1 = d.title;
   if (blocks[0]?.type === 'h' && blocks[0].level === 1) h1 = blocks.shift().text;
@@ -191,12 +210,13 @@ function docPage(d) {
       const text = fixed ? b.text.slice(0, fixed.index) : b.text;
       const num = /^(\d+[a-z]?)\.\s+(.*)$/.exec(text);
       const label = num ? num[2] : text;
-      const id = fixed ? fixed[1] : num ? `s${num[1]}` : slug(text, used);
+      // Unnumbered sections get a position-based id so it is the same in every language.
+      const id = fixed ? fixed[1] : num ? `s${num[1]}` : `p${toc.length + 1}`;
       used.add(id);
       toc.push({ id, num: num?.[1], label });
       if (open) html += '</section>\n';
       const summary = toc.length === 1 && /kurz gesagt|in short|in brief|en resumen|en bref|要約|概要/i.test(label);
-      html += `<section class="sec${summary ? ' sec-summary' : ''}" id="${id}">\n<h2>${num ? `<span class="num">${num[1]}</span>` : ''}${inline(label)}</h2>\n`;
+      html += `<section class="sec${summary ? ' sec-summary' : ''}" id="${id}">\n<h2>${num ? `<span class="num">${num[1]}</span>` : ''}<span>${inline(label)}</span></h2>\n`;
       open = true;
     } else if (b.type === 'h') {
       html += `<h${b.level}>${inline(b.text)}</h${b.level}>\n`;
@@ -209,65 +229,110 @@ function docPage(d) {
   if (open) html += '</section>\n';
 
   const app = APPS.find((a) => a.id === d.app);
-  const home = d.lang === 'de' ? '/de/' : '/';
-  const labels = (HOME[d.lang] ?? HOME.en).docs;
   const others = DOC_ORDER.map((doc) => find(d.app, doc, d.lang)).filter(Boolean);
   const body = `<div class="progress" data-progress></div>
 <article class="doc">
-<header class="doc-head">
-  ${app ? `<a class="chip" href="${link(from, home + '#' + app.id)}">${ICON.back}<img src="${link(from, `/assets/icons/${app.id}-192.png`)}" alt="" width="24" height="24">${esc(app.name)}</a>` : ''}
+<header class="page-head">
+  ${app ? `<a class="chip" href="${link(from, sitePath(d.lang, `/${app.id}/`))}">${ICON.left}${appIcon(from, app, 24)}${esc(app.name)}</a>` : `<a class="chip" href="${link(from, sitePath(d.lang))}">${ICON.left}${t.apps}</a>`}
   <h1>${inline(h1)}</h1>
-  ${meta ? `<p class="meta">${inline(meta)}</p>` : ''}
-  ${others.length > 1 ? `<nav class="tabs">${others.map((o) => `<a href="${link(from, o.permalink)}"${o === d ? ' aria-current="page"' : ''}>${ICON[o.doc] ?? ''}${UI[d.lang] && HOME[d.lang] ? labels[o.doc] : esc(o.docType)}</a>`).join('')}</nav>` : ''}
+  ${meta ? `<p class="sub">${inline(meta)}</p>` : ''}
+  ${others.length > 1 ? `<nav class="tabs" aria-label="${t.documents ?? ''}">${others.map((o) => `<a href="${link(from, o.permalink)}"${o === d ? ' aria-current="page"' : ''}>${ICON[o.doc] ?? ''}${t.docs[o.doc] ?? esc(o.docType)}</a>`).join('')}</nav>` : ''}
 </header>
 <div class="doc-grid">
   ${toc.length > 2 ? `<details class="toc" data-toc>
-    <summary>${ICON.list}${t.contents}</summary>
+    <summary>${ICON.list}<span>${t.contents}</span>${ICON.down}</summary>
     <ol>
 ${toc.map((s) => `<li><a href="#${s.id}">${s.num ? `<span class="num">${s.num}</span>` : ''}<span>${inline(s.label)}</span></a></li>`).join('\n')}
     </ol>
-  </details>` : '<div></div>'}
+  </details>` : ''}
   <div class="doc-body">
 ${html}
   </div>
 </div>
 </article>`;
-  return shell({ from, lang: d.lang, app: d.app, title: d.title, body, langs: siblings(d).map((s) => ({ lang: s.lang, href: s.permalink })) });
+  return shell({ from, lang: d.lang, app: d.app, title: d.title, body, canonical: d.permalink, langs: siblings(d).map((s) => ({ lang: s.lang, href: s.permalink })) });
 }
 
 // ---- home ------------------------------------------------------------------
+const storeState = (app, t, tag) => Object.entries(STORES).map(([key, name]) => (app.stores[key]
+  ? (tag === 'a' ? `<a class="btn" href="${app.stores[key]}">${name}${ICON.external}</a>` : `<li>${name}</li>`)
+  : (tag === 'a' ? `<span class="btn soon">${name}<small>${t.soon}</small></span>` : `<li class="soon">${name}<small>${t.soon}</small></li>`))).join('');
+
 function homePage(lang) {
-  const h = HOME[lang];
-  const from = lang === 'de' ? '/de/' : '/';
-  const body = `<h1 class="page-title">${h.title}</h1>
+  const t = UI[lang];
+  const from = sitePath(lang);
+  const body = `<header class="page-head"><h1>${t.apps}</h1></header>
 <div class="apps">
-${APPS.map((app) => `<section class="card" id="${app.id}">
-  <header>
-    <img src="${link(from, `/assets/icons/${app.id}-192.png`)}" alt="" width="64" height="64">
-    <div><h2>${esc(app.name)}</h2><p>${app.summary[lang]}</p></div>
-  </header>
-  <nav aria-label="${esc(app.name)}">
-    ${DOC_ORDER.map((doc) => find(app.id, doc, lang) ?? find(app.id, doc, 'en')).filter(Boolean).map((d) => `<a class="row" href="${link(from, d.permalink)}">${ICON[d.doc]}<span>${h.docs[d.doc]}</span>${ICON.chevron}</a>`).join('\n    ')}
-  </nav>
-  ${app.store ? `<a class="btn" href="${app.store}">App Store${ICON.external}</a>` : ''}
-</section>`).join('\n')}
+${APPS.map((app) => `<a class="app-card" id="${app.id}" href="${link(from, sitePath(lang, `/${app.id}/`))}">
+  <div class="app-card-text">
+    ${appIcon(from, app, 64)}
+    <h2>${esc(app.name)}</h2>
+    <p>${app.tagline[lang]}</p>
+    <ul class="avail">${storeState(app, t, 'li')}</ul>
+  </div>
+  <div class="app-card-shots" aria-hidden="true">
+    <img src="${media(from, `${app.id}/${lang}/1.jpg`)}" alt="" width="540" height="1170" loading="lazy">
+    <img src="${media(from, `${app.id}/${lang}/2.jpg`)}" alt="" width="540" height="1170" loading="lazy">
+  </div>
+</a>`).join('\n')}
 </div>`;
-  return shell({ from, lang, title: h.title, body, langs: [{ lang: 'de', href: '/de/' }, { lang: 'en', href: '/' }] });
+  return shell({ from, lang, nav: 'apps', title: t.apps, body, langs: SITE_LANGS.map((l) => ({ lang: l, href: sitePath(l) })) });
+}
+
+function appPage(app, lang) {
+  const t = UI[lang];
+  const sub = `/${app.id}/`;
+  const from = sitePath(lang, sub);
+  const docsFor = DOC_ORDER.map((doc) => find(app.id, doc, lang) ?? find(app.id, doc, 'en')).filter(Boolean);
+  const shots = Array.from({ length: app.shots }, (_, i) => i + 1);
+  const body = `<header class="page-head app-head">
+  <a class="chip" href="${link(from, sitePath(lang) + '#' + app.id)}">${ICON.left}${t.apps}</a>
+  <div class="app-title">
+    ${appIcon(from, app, 88)}
+    <div>
+      <h1>${esc(app.name)}</h1>
+      <p class="sub">${app.tagline[lang]}</p>
+    </div>
+  </div>
+  <p class="about">${app.about[lang]}</p>
+  <div class="stores">${storeState(app, t, 'a')}</div>
+</header>
+<section class="shots" data-shots>
+  <ul>
+    ${shots.map((i) => `<li><button type="button" data-shot="${i - 1}" aria-label="${t.screenshot} ${i}"><img src="${media(from, `${app.id}/${lang}/${i}.jpg`)}" alt="${esc(app.name)} ${t.screenshot} ${i}" width="540" height="1170"${i > 2 ? ' loading="lazy"' : ''}></button></li>`).join('\n    ')}
+  </ul>
+  <div class="shots-nav"><button class="icon-btn" type="button" data-shots-prev aria-label="${t.previous}">${ICON.left}</button><button class="icon-btn" type="button" data-shots-next aria-label="${t.next}">${ICON.right}</button></div>
+</section>
+<section class="block">
+  <h2>${t.documents}</h2>
+  <div class="tiles">
+    ${docsFor.map((d) => `<a class="tile" href="${link(from, d.permalink)}">${ICON[d.doc]}<span>${t.docs[d.doc]}</span>${ICON.right}</a>`).join('\n    ')}
+  </div>
+</section>
+<dialog class="lightbox" data-lightbox aria-label="${t.screenshot}">
+  <button class="icon-btn" type="button" data-lb-close aria-label="${t.close}">${ICON.close}</button>
+  <button class="icon-btn" type="button" data-lb-prev aria-label="${t.previous}">${ICON.left}</button>
+  <img alt="">
+  <button class="icon-btn" type="button" data-lb-next aria-label="${t.next}">${ICON.right}</button>
+</dialog>`;
+  return shell({ from, lang, nav: 'apps', title: app.name, description: app.tagline[lang], body, langs: SITE_LANGS.map((l) => ({ lang: l, href: sitePath(l, sub) })) });
 }
 
 function supportPage(lang) {
-  const s = SUPPORT[lang];
-  const from = lang === 'de' ? '/de/support/' : '/support/';
+  const t = UI[lang];
+  const from = sitePath(lang, '/support/');
   const mail = (r) => `mailto:dev@timonply.com?subject=${encodeURIComponent(r.subject)}&amp;body=${encodeURIComponent(r.body)}`;
-  const body = `<h1 class="page-title">${s.title}</h1>
-<div class="mailbox">
-  <a class="mail" href="mailto:dev@timonply.com">${ICON.mail}dev@timonply.com</a>
-  <button class="btn ghost" type="button" data-copy="dev@timonply.com" data-done="${s.copied}">${ICON.copy}<span aria-live="polite">${s.copy}</span></button>
-</div>
-<div class="reasons">
-${s.reasons.map((r) => `<a class="row"${r.id ? ` id="${r.id}"` : ''} href="${mail(r)}"><span><strong>${r.title}</strong><small>${r.hint}</small></span>${ICON.chevron}</a>`).join('\n')}
+  const body = `<header class="page-head">
+  <h1>${t.contact}</h1>
+  <div class="mailbox">
+    <a class="mail" href="mailto:dev@timonply.com">${ICON.mail}dev@timonply.com</a>
+    <button class="btn ghost" type="button" data-copy="dev@timonply.com" data-done="${t.copied}">${ICON.copy}<span aria-live="polite">${t.copy}</span></button>
+  </div>
+</header>
+<div class="tiles tiles-wide">
+${SUPPORT[lang].map((r) => `<a class="tile"${r.id ? ` id="${r.id}"` : ''} href="${mail(r)}"><span><strong>${r.title}</strong><small>${r.hint}</small></span>${ICON.right}</a>`).join('\n')}
 </div>`;
-  return shell({ from, lang, title: s.title, body, langs: [{ lang: 'de', href: '/de/support/' }, { lang: 'en', href: '/support/' }] });
+  return shell({ from, lang, nav: 'contact', title: t.contact, body, langs: SITE_LANGS.map((l) => ({ lang: l, href: sitePath(l, '/support/') })) });
 }
 
 // ---- write ---------------------------------------------------------------
@@ -278,18 +343,25 @@ const write = (path, content) => {
   writeFileSync(file, content);
 };
 for (const d of docs) write(d.permalink, docPage(d));
-for (const lang of ['en', 'de']) { write(lang === 'de' ? '/de/' : '/', homePage(lang)); write(lang === 'de' ? '/de/support/' : '/support/', supportPage(lang)); }
+for (const lang of SITE_LANGS) {
+  write(sitePath(lang), homePage(lang));
+  write(sitePath(lang, '/support/'), supportPage(lang));
+  for (const app of APPS) write(sitePath(lang, `/${app.id}/`), appPage(app, lang));
+}
 redirects.push({ source: '/support.html', destination: '/support/' }, { source: '/index.html', destination: '/' });
 if (!RELATIVE) {
+  // Wunschkiste's store-linked URLs end in .html; serve the page itself there, not a redirect.
+  for (const d of docs.filter((x) => x.app === 'wunschkiste')) write(`/wunschkiste/${d.doc}.${d.lang}.html`, docPage(d));
   for (const r of redirects) {
     if (r.source.endsWith('/') || r.source === '/index.html') continue;
-    // Fallback for hosts without redirect rules; the host config uses redirects.json.
+    // Fallback for hosts without redirect rules.
     write(r.source, `<!DOCTYPE html><meta charset="utf-8"><title>Redirect</title><link rel="canonical" href="${r.destination}"><meta http-equiv="refresh" content="0; url=${r.destination}"><a href="${r.destination}">${r.destination}</a>\n`);
   }
   writeFileSync(join(OUT, 'redirects.json'), JSON.stringify(redirects, null, 2) + '\n');
-  for (const f of ['app-ads.txt', 'googleba074b808e0bf51a.html']) if (existsSync(join(ROOT, f))) cpSync(join(ROOT, f), join(OUT, f));
+  for (const f of ['app-ads.txt', 'googleba074b808e0bf51a.html', 'CNAME']) if (existsSync(join(ROOT, f))) cpSync(join(ROOT, f), join(OUT, f));
+  writeFileSync(join(OUT, '.nojekyll'), '');
 }
 cpSync(join(ROOT, 'site', 'assets'), join(OUT, 'assets'), { recursive: true });
-cpSync(join(ROOT, 'assets', 'icons'), join(OUT, 'assets', 'icons'), { recursive: true, filter: (src) => !src.endsWith('.png') || src.endsWith('-192.png') });
+cpSync(join(ROOT, 'site', 'media'), join(OUT, 'media'), { recursive: true });
 cpSync(join(ROOT, 'assets', 'favicon.svg'), join(OUT, 'assets', 'favicon.svg'));
-console.log(`built ${docs.length} documents, ${redirects.length} redirects -> dist/ (${RELATIVE ? 'relative' : 'absolute'})`);
+console.log(`built ${docs.length} documents, ${APPS.length} apps, ${redirects.length} redirects -> dist/ (${RELATIVE ? 'relative' : 'absolute'})`);
