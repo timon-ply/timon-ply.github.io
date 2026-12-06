@@ -739,7 +739,10 @@ function appImpressum(appKey, app, lang) {
     ? ['Deutschland', 'E-Mail', 'Telefon']
     : lang.code === 'fr' ? ['Allemagne', 'E-mail', 'Téléphone'] : ['Germany', 'Email', 'Phone'];
   const providerInfo = exactakeGerman ? 'Angaben nach § 5 DDG für dieses App-Angebot.' : copyFor('appProviderInfo', lang.code);
-  const additionalLines = appKey === 'exactake' ? exactakeImpressumLines[lang.code] : [];
+  const dsaLine = exactakeImpressumLines[lang.code]?.[1];
+  const additionalLines = appKey === 'exactake'
+    ? exactakeImpressumLines[lang.code]
+    : (appKey === 'kalvenda' || appKey === 'flatnest') && dsaLine ? [dsaLine] : [];
   const legalInfo = [businessIdLines[lang.code], ...additionalLines].join('\n\n');
   return `${frontmatter({ title, docId: `${appKey}-impressum`, docType: l.impressumTitle, appName: app.name, lang, permalink: `/${appKey}/impressum.${lang.code}/`, redirects: docRedirects(appKey, 'impressum', lang.code) })}\n# ${title}\n\n${l.lastUpdated}: ${l.date}\n\n## ${l.controller}\n\nTimon Polley<br>\nGutenbergstraße 5<br>\n51469 Bergisch Gladbach<br>\n${country}\n\n${emailLabel}: [dev@timonply.com](mailto:dev@timonply.com)<br>\n${phoneLabel}: +49 178 9702884\n\n## ${l.providerInfo}\n\n${providerInfo}\n\n${legalInfo}\n\n## ${l.consumerDispute}\n\n${l.dispute}\n\n${related(appKey, app, lang.code)}`;
 }
