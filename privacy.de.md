@@ -42,7 +42,9 @@ Der Website-Betreiber ergänzt über den Quellcode dieser Website keine eigene S
 
 ## Keine Analyse, Werbung oder optionalen Cookies
 
-Der eigene Quellcode der Website enthält keine Analyse- oder Werbedienste, Tracking-Pixel, optionalen Cookies, Local Storage oder Webschriften von Drittanbietern. Styles, Skripte, Schriften, Bilder und App-Symbole werden von derselben Website geladen. Links zu App-Stores oder Quellen führen zu anderen Anbietern; diese erhalten erst beim Anklicken Daten. Für Funktionen im eigenen Website-Code wird kein Einwilligungsbanner eingesetzt, weil diese Funktionen über die für die angeforderte Seitenauslieferung notwendigen Vorgänge hinaus keine Informationen auf dem Endgerät speichern oder auslesen.
+Der eigene Quellcode der Website enthält keine Analyse- oder Werbedienste, Tracking-Pixel, Cookies oder Webschriften von Drittanbietern. Styles, Skripte, Schriften, Bilder und App-Symbole werden von derselben Website geladen. Links zu App-Stores oder Quellen führen zu anderen Anbietern; diese erhalten erst beim Anklicken Daten. Für Funktionen im eigenen Website-Code wird kein Einwilligungsbanner eingesetzt, weil diese Funktionen über die für die angeforderte Seitenauslieferung notwendigen Vorgänge und die unten genannte Hell/Dunkel-Einstellung hinaus keine Informationen auf dem Endgerät speichern oder auslesen.
+
+**Hell/Dunkel-Einstellung:** Wenn Sie die Darstellung mit dem Hell/Dunkel-Knopf umschalten, speichert Ihr Browser diese Wahl lokal auf Ihrem Gerät (Local Storage, Eintrag `theme`), damit sie beim nächsten Seitenaufruf erhalten bleibt. Der Eintrag enthält nur „light“ oder „dark“, wird nicht übertragen und nicht mit anderen Daten verbunden. Er ist für die von Ihnen gewählte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können ihn in den Browser-Einstellungen bei den Websitedaten löschen.
 
 Diese Aussage muss überprüft werden, bevor Analyse, eingebettete Medien, externe Schriften, Werbung, Personalisierung oder andere Drittanbieter-Funktionen ergänzt werden.
 

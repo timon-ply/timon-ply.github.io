@@ -42,7 +42,9 @@ The site operator does not add a separate server log or use GitHub's raw access 
 
 ## No analytics, advertising, or optional cookies
 
-The website's own source code does not include analytics, advertising, tracking pixels, optional cookies, local storage, or third-party web fonts. Styles, scripts, fonts, images, and app icons are loaded from the same site. Links to app stores or sources lead to other providers, which receive data only when you click them. No consent banner is used for features in the site's own code because those features do not store information on or read information from a visitor's device beyond what is necessary to deliver the requested page.
+The website's own source code does not include analytics, advertising, tracking pixels, cookies, or third-party web fonts. Styles, scripts, fonts, images, and app icons are loaded from the same site. Links to app stores or sources lead to other providers, which receive data only when you click them. No consent banner is used for features in the site's own code because those features do not store information on or read information from a visitor's device beyond what is necessary to deliver the requested page and the light/dark setting described below.
+
+**Light/dark setting:** If you switch the appearance with the light/dark button, your browser stores that choice locally on your device (local storage, entry `theme`) so that it is kept for your next visit. The entry contains only "light" or "dark", is not transmitted and is not combined with other data. It is strictly necessary for the function you chose (Section 25(2) no. 2 TDDDG). You can delete it in your browser settings under site data.
 
 This statement must be reviewed before analytics, embedded media, external fonts, advertising, personalization, or other third-party features are added.
 
