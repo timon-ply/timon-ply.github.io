@@ -68,6 +68,7 @@
     <footer>
       <nav aria-label="{{ page.footer_label }}">
         <a href="/exactake/privacy.{{ page.language_code }}/">{{ page.l_privacy }}</a>
+        <a href="/privacy.{{ page.language_code }}/">{% if page.language_code == "de" %}Website-Datenschutz{% else %}Website privacy{% endif %}</a>
         <a href="/exactake/terms.{{ page.language_code }}/">{{ page.l_terms }}</a>
         <a href="/exactake/deletion.{{ page.language_code }}/">{{ page.l_deletion }}</a>
         <a href="/exactake/accessibility.{{ page.language_code }}/">{{ page.l_accessibility }}</a>
