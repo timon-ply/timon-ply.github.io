@@ -44,6 +44,14 @@
     footer a{text-decoration:none;padding:6px 0}
     footer a:hover,footer a:focus-visible{color:var(--ink);text-decoration:underline}
     a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+    .read{max-width:44em;padding:16px 0 48px}
+    .read h1{font-size:clamp(32px,4.4vw,48px)}
+    .read h2{font-size:clamp(21px,2.2vw,26px);margin:36px 0 10px}
+    .read p{color:#d4d4d4;margin:0 0 14px}
+    .read sup{font-size:12px;margin-left:2px}.read sup a{color:var(--mut);text-decoration:none;padding:0 2px}
+    .src{color:var(--mut);font-size:14px;padding-left:22px}.src li{margin:0 0 10px;overflow-wrap:anywhere}
+    .meta{font-size:15px;color:var(--mut)!important}
+    .list{columns:3 14em;padding-left:20px}.list li{margin:0 0 8px;break-inside:avoid}
     @media(max-width:760px){.hero,.row{grid-template-columns:none;gap:28px}.hero{padding-top:16px}.hero img{max-width:300px}.row .pair{order:2}}
   </style>
 </head>
@@ -51,7 +59,7 @@
   <a class="skip" href="#main">{{ page.skip_label }}</a>
   <div class="wrap">
     <header class="top">
-      <a class="brand" href="{{ page.url }}"><img src="/assets/icons/exactake-192.png" alt="" width="32" height="32">Exactake</a>
+      <a class="brand" href="{{ page.home_url }}"><img src="/assets/icons/exactake-192.png" alt="" width="32" height="32">Exactake</a>
       <a class="lang" href="{{ page.alt_url }}" hreflang="{{ page.alt_code }}" lang="{{ page.alt_code }}">{{ page.alt_label }}</a>
     </header>
     <main id="main">
