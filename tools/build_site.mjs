@@ -107,6 +107,24 @@ for (const dir of APP_DIRS) {
     docs.push({ app: dir, doc: name[1], lang: name[2], permalink: d.permalink, title: d.title, docType: d.doc_type, appName: d.app_name, blocks: markdown(fm.body) });
   }
 }
+// Hand-written HTML pages with front matter (app landing sections, articles).
+const pages = [];
+const walk = (dir) => readdirSync(join(ROOT, dir), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]));
+for (const dir of APP_DIRS.filter(Boolean)) {
+  for (const file of walk(dir)) {
+    if (!/\.(html|xml)$/.test(file)) continue;
+    const fm = frontMatter(readFileSync(join(ROOT, file), 'utf8'));
+    if (!fm?.data.permalink) continue;
+    const d = fm.data;
+    if (file.endsWith('.xml')) { pages.push({ app: dir, raw: true, permalink: d.permalink, body: fm.body }); continue; }
+    for (const alias of d.redirect_from ?? []) redirects.push({ source: alias, destination: d.permalink });
+    pages.push({ app: dir, lang: d.language_code, permalink: d.permalink, title: d.title.replace(/ \| [^|]+$/, ''), description: d.description, altLang: d.alt_code, altUrl: d.alt_url, home: d.home_url, note: d.footnote, body: fm.body });
+  }
+}
+const landing = (app, lang) => pages.find((x) => x.permalink === `/${app.id}/${lang}/`);
+// Root-relative links inside page bodies follow the same rules as the chrome.
+const relink = (from, html) => html.replace(/(href|src)="(\/[^"]*)"/g, (_, attr, to) => `${attr}="${link(from, to)}"`);
+
 const siblings = (d) => docs.filter((x) => x.app === d.app && x.doc === d.doc).sort((a, b) => Object.keys(LANG_NAMES).indexOf(a.lang) - Object.keys(LANG_NAMES).indexOf(b.lang));
 const find = (app, doc, lang) => docs.find((x) => x.app === app && x.doc === doc && x.lang === lang);
 
@@ -132,12 +150,14 @@ const ICON = {
   sun: svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>'),
   moon: svg('<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>'),
   check: svg('<path d="M20 6 9 17l-5-5"/>'),
+  book: svg('<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>'),
   list: svg('<path d="M3 12h.01"/><path d="M3 18h.01"/><path d="M3 6h.01"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M8 6h13"/>'),
   close: svg('<path d="M18 6 6 18"/><path d="m6 6 12 12"/>'),
 };
 
 const siteLang = (lang) => (SITE_LANGS.includes(lang) ? lang : SITE_LANGS[0]);
 const sitePath = (lang, sub = '/') => (siteLang(lang) === SITE_LANGS[0] ? '' : `/${siteLang(lang)}`) + sub;
+const appPath = (app, lang) => (landing(app, siteLang(lang)) ? `/${app.id}/${siteLang(lang)}/` : sitePath(lang, `/${app.id}/`));
 const media = (from, path) => link(from, `/media/${path}`);
 const appIcon = (from, app, size, cls = '') => `<img class="app-icon ${cls}" src="${media(from, `icons/${app.id}.png`)}" alt="" width="${size}" height="${size}" style="view-transition-name: icon-${app.id}">`;
 
@@ -233,7 +253,7 @@ function docPage(d, from = d.permalink) {
   const body = `<div class="progress" data-progress></div>
 <article class="doc">
 <header class="page-head">
-  ${app ? `<a class="chip" href="${link(from, sitePath(d.lang, `/${app.id}/`))}">${ICON.left}${appIcon(from, app, 24)}${esc(app.name)}</a>` : `<a class="chip" href="${link(from, sitePath(d.lang))}">${ICON.left}${t.apps}</a>`}
+  ${app ? `<a class="chip" href="${link(from, appPath(app, d.lang))}">${ICON.left}${appIcon(from, app, 24)}${esc(app.name)}</a>` : `<a class="chip" href="${link(from, sitePath(d.lang))}">${ICON.left}${t.apps}</a>`}
   <h1>${inline(h1)}</h1>
   ${meta ? `<p class="sub">${inline(meta)}</p>` : ''}
   ${others.length > 1 ? `<nav class="tabs" aria-label="${t.documents ?? ''}">${others.map((o) => `<a href="${link(from, o.permalink)}"${o === d ? ' aria-current="page"' : ''}>${ICON[o.doc] ?? ''}${t.docs[o.doc] ?? esc(o.docType)}</a>`).join('')}</nav>` : ''}
@@ -254,25 +274,23 @@ ${html}
 }
 
 // ---- home ------------------------------------------------------------------
-const storeState = (app, t, tag) => Object.entries(STORES).map(([key, name]) => (app.stores[key]
-  ? (tag === 'a' ? `<a class="btn" href="${app.stores[key]}">${name}${ICON.external}</a>` : `<li>${name}</li>`)
-  : (tag === 'a' ? `<span class="btn soon">${name}<small>${t.soon}</small></span>` : `<li class="soon">${name}<small>${t.soon}</small></li>`))).join('');
+const storeState = (app, t) => Object.entries(STORES).map(([key, name]) => (app.stores[key]
+  ? `<a class="btn" href="${app.stores[key]}">${name}${ICON.external}</a>`
+  : `<span class="btn soon">${name}<small>${t.soon}</small></span>`)).join('');
 
 function homePage(lang) {
   const t = UI[lang];
   const from = sitePath(lang);
   const body = `<header class="page-head"><h1>${t.apps}</h1></header>
 <div class="apps">
-${APPS.map((app) => `<a class="app-card" id="${app.id}" href="${link(from, sitePath(lang, `/${app.id}/`))}">
-  <div class="app-card-text">
-    ${appIcon(from, app, 64)}
-    <h2>${esc(app.name)}</h2>
-    <p>${app.tagline[lang]}</p>
-    <ul class="avail">${storeState(app, t, 'li')}</ul>
-  </div>
+${APPS.map((app) => `<a class="app-card" id="${app.id}" href="${link(from, appPath(app, lang))}">
   <div class="app-card-shots" aria-hidden="true">
-    <img src="${media(from, `${app.id}/${lang}/1.jpg`)}" alt="" width="540" height="1170" loading="lazy">
-    <img src="${media(from, `${app.id}/${lang}/2.jpg`)}" alt="" width="540" height="1170" loading="lazy">
+    ${[1, 2, 3].map((n) => `<img src="${media(from, `${app.id}/${lang}/${n}.jpg`)}" alt="" width="540" height="1170" loading="lazy">`).join('')}
+  </div>
+  <div class="app-card-text">
+    ${appIcon(from, app, 52)}
+    <h2>${esc(app.name)}<small>${Object.keys(STORES).filter((k) => app.stores[k]).map((k) => STORES[k]).join(', ') || t.soon}</small></h2>
+    <p>${app.tagline[lang]}</p>
   </div>
 </a>`).join('\n')}
 </div>`;
@@ -281,8 +299,9 @@ ${APPS.map((app) => `<a class="app-card" id="${app.id}" href="${link(from, siteP
 
 function appPage(app, lang) {
   const t = UI[lang];
-  const sub = `/${app.id}/`;
-  const from = sitePath(lang, sub);
+  const from = appPath(app, lang);
+  const more = landing(app, lang);
+  const index = more && pages.find((x) => x.app === app.id && x.lang === lang && /^\/[a-z]+\/[a-z]+\/$/.test(x.permalink) && x !== more);
   const docsFor = DOC_ORDER.map((doc) => find(app.id, doc, lang) ?? find(app.id, doc, 'en')).filter(Boolean);
   const shots = Array.from({ length: app.shots }, (_, i) => i + 1);
   const body = `<header class="page-head app-head">
@@ -295,7 +314,7 @@ function appPage(app, lang) {
     </div>
   </div>
   <p class="about">${app.about[lang]}</p>
-  <div class="stores">${storeState(app, t, 'a')}</div>
+  <div class="stores">${storeState(app, t)}</div>
 </header>
 <section class="shots" data-shots>
   <ul>
@@ -303,11 +322,13 @@ function appPage(app, lang) {
   </ul>
   <div class="shots-nav"><button class="icon-btn" type="button" data-shots-prev aria-label="${t.previous}">${ICON.left}</button><button class="icon-btn" type="button" data-shots-next aria-label="${t.next}">${ICON.right}</button></div>
 </section>
+${more ? `<div class="story">\n${relink(from, more.body.slice(more.body.indexOf('<section')))}</div>` : ''}
 <section class="block">
   <h2>${t.documents}</h2>
   <div class="tiles">
-    ${docsFor.map((d) => `<a class="tile" href="${link(from, d.permalink)}">${ICON[d.doc]}<span>${t.docs[d.doc]}</span>${ICON.right}</a>`).join('\n    ')}
+    ${docsFor.map((d) => `<a class="tile" href="${link(from, d.permalink)}">${ICON[d.doc]}<span>${t.docs[d.doc]}</span>${ICON.right}</a>`).join('\n    ')}${index ? `\n    <a class="tile" href="${link(from, index.permalink)}">${ICON.book}<span>${t.articles}</span>${ICON.right}</a>` : ''}
   </div>
+  ${more?.note ? `<p class="note">${esc(more.note)}</p>` : ''}
 </section>
 <dialog class="lightbox" data-lightbox aria-label="${t.screenshot}">
   <button class="icon-btn" type="button" data-lb-close aria-label="${t.close}">${ICON.close}</button>
@@ -315,7 +336,17 @@ function appPage(app, lang) {
   <img alt="">
   <button class="icon-btn" type="button" data-lb-next aria-label="${t.next}">${ICON.right}</button>
 </dialog>`;
-  return shell({ from, lang, nav: 'apps', title: app.name, description: app.tagline[lang], body, langs: SITE_LANGS.map((l) => ({ lang: l, href: sitePath(l, sub) })) });
+  return shell({ from, lang, nav: 'apps', title: app.name, description: more?.description ?? app.tagline[lang], body, langs: SITE_LANGS.map((l) => ({ lang: l, href: appPath(app, l) })) });
+}
+
+// Article and index pages that belong to an app.
+function articlePage(pg) {
+  const app = APPS.find((a) => a.id === pg.app);
+  const from = pg.permalink;
+  const body = `<header class="page-head"><a class="chip" href="${link(from, pg.home)}">${ICON.left}${appIcon(from, app, 24)}${esc(app.name)}</a></header>
+${relink(from, pg.body)}
+${pg.note ? `<p class="note">${esc(pg.note)}</p>` : ''}`;
+  return shell({ from, lang: pg.lang, app: pg.app, nav: 'apps', title: pg.title, description: pg.description, body, langs: [{ lang: pg.lang, href: pg.permalink }, { lang: pg.altLang, href: pg.altUrl }].sort((a, b) => Object.keys(LANGS).indexOf(a.lang) - Object.keys(LANGS).indexOf(b.lang)) });
 }
 
 function supportPage(lang) {
@@ -346,14 +377,18 @@ for (const d of docs) write(d.permalink, docPage(d));
 for (const lang of SITE_LANGS) {
   write(sitePath(lang), homePage(lang));
   write(sitePath(lang, '/support/'), supportPage(lang));
-  for (const app of APPS) write(sitePath(lang, `/${app.id}/`), appPage(app, lang));
+  for (const app of APPS) write(appPath(app, lang), appPage(app, lang));
+}
+for (const pg of pages) {
+  if (pg.raw) { if (!RELATIVE) write(pg.permalink, pg.body); continue; }
+  if (!APPS.some((a) => landing(a, pg.lang) === pg)) write(pg.permalink, articlePage(pg));
 }
 redirects.push({ source: '/support.html', destination: '/support/' }, { source: '/index.html', destination: '/' });
 if (!RELATIVE) {
   // Wunschkiste's store-linked URLs end in .html; serve the page itself there, not a redirect.
   for (const d of docs.filter((x) => x.app === 'wunschkiste')) write(`/wunschkiste/${d.doc}.${d.lang}.html`, docPage(d));
   for (const r of redirects) {
-    if (r.source.endsWith('/') || r.source === '/index.html') continue;
+    if (r.source === '/index.html' || existsSync(join(OUT, r.source.endsWith('/') ? r.source + 'index.html' : r.source))) continue;
     // Fallback for hosts without redirect rules.
     write(r.source, `<!DOCTYPE html><meta charset="utf-8"><title>Redirect</title><link rel="canonical" href="${r.destination}"><meta http-equiv="refresh" content="0; url=${r.destination}"><a href="${r.destination}">${r.destination}</a>\n`);
   }
@@ -362,6 +397,7 @@ if (!RELATIVE) {
   writeFileSync(join(OUT, '.nojekyll'), '');
 }
 cpSync(join(ROOT, 'site', 'assets'), join(OUT, 'assets'), { recursive: true });
+for (const app of APPS) if (existsSync(join(ROOT, 'assets', app.id))) cpSync(join(ROOT, 'assets', app.id), join(OUT, 'assets', app.id), { recursive: true });
 cpSync(join(ROOT, 'site', 'media'), join(OUT, 'media'), { recursive: true });
 cpSync(join(ROOT, 'assets', 'favicon.svg'), join(OUT, 'assets', 'favicon.svg'));
 console.log(`built ${docs.length} documents, ${APPS.length} apps, ${redirects.length} redirects -> dist/ (${RELATIVE ? 'relative' : 'absolute'})`);
