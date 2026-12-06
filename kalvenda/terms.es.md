@@ -14,7 +14,7 @@ redirect_from:
 ---
 # Términos del Servicio de Kalvenda
 
-Última actualización: 23 de junio de 2026
+Última actualización: 6 de diciembre de 2026
 
 ## 1. Términos del Servicio
 
@@ -36,7 +36,7 @@ Usted es responsable de revisar entradas, ajustes, contenido compartido, cantida
 
 Usted es responsable de la seguridad de su cuenta, de datos correctos y del uso permitido de espacios compartidos.
 
-El contenido de usuarios no puede ser ilegal, abusivo, acosador, discriminatorio, sexualmente explotador, peligroso para menores o lesivo. Podemos revisar reportes, retirar contenido, restringir funciones y suspender cuentas.
+El contenido de usuarios no puede ser ilegal, abusivo, acosador, discriminatorio, sexualmente explotador, peligroso para menores o lesivo. Podemos revisar reportes, retirar contenido, restringir funciones y suspender cuentas. Puede notificar contenido ilegal mediante la función de denuncia de la app, si existe, o por correo electrónico a dev@timonply.com, indicando dónde se encuentra y por qué es ilegal. Revisamos cada notificación y le comunicamos el resultado. Si retiramos contenido, restringimos funciones o suspendemos una cuenta, explicamos el motivo (art. 17 DSA), salvo en caso de spam o cuando una autoridad lo prohíba.
 
 ## 5. Compras, suscripciones y anuncios
 

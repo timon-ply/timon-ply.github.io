@@ -14,7 +14,7 @@ redirect_from:
 ---
 # Terms of Service for Flatnest
 
-Last Updated: June 23, 2026
+Last Updated: December 6, 2026
 
 ## 1. Terms of Service
 
@@ -36,7 +36,7 @@ You are responsible for checking entries, settings, shared content, quantities, 
 
 You are responsible for account security, accurate information, and lawful use of shared spaces.
 
-User content must not be unlawful, abusive, harassing, discriminatory, sexually exploitative, child-endangering, or infringing. We may review reports, remove content, restrict features, and suspend accounts.
+User content must not be unlawful, abusive, harassing, discriminatory, sexually exploitative, child-endangering, or infringing. We may review reports, remove content, restrict features, and suspend accounts. You can report illegal content through the in-app reporting feature, where available, or by email to dev@timonply.com, stating where it is and why it is illegal. We review every report and tell you the outcome. If we remove content, restrict features or suspend an account, we explain why (Article 17 DSA), except for spam or where an authority prohibits it.
 
 ## 5. Purchases, subscriptions, and ads
 

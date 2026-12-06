@@ -14,7 +14,7 @@ redirect_from:
 ---
 # Nutzungsbedingungen für Kalvenda
 
-Zuletzt aktualisiert: 23. Juni 2026
+Zuletzt aktualisiert: 6. Dezember 2026
 
 ## 1. Nutzungsbedingungen
 
@@ -36,7 +36,7 @@ Sie sind dafür verantwortlich, Einträge, Einstellungen, geteilte Inhalte, Meng
 
 Sie sind für die Sicherheit Ihres Kontos, korrekte Angaben und zulässige Nutzung geteilter Bereiche verantwortlich.
 
-Nutzerinhalte dürfen nicht rechtswidrig, missbräuchlich, belästigend, diskriminierend, sexuell ausbeuterisch, kindergefährdend oder verletzend sein. Wir können Meldungen prüfen, Inhalte entfernen, Funktionen einschränken und Konten sperren.
+Nutzerinhalte dürfen nicht rechtswidrig, missbräuchlich, belästigend, diskriminierend, sexuell ausbeuterisch, kindergefährdend oder verletzend sein. Wir können Meldungen prüfen, Inhalte entfernen, Funktionen einschränken und Konten sperren. Rechtswidrige Inhalte können Sie über die Meldefunktion in der App, sofern vorhanden, oder per E-Mail an dev@timonply.com melden, mit Fundstelle und Begründung. Wir prüfen jede Meldung und teilen Ihnen das Ergebnis mit. Wenn wir Inhalte entfernen, Funktionen einschränken oder ein Konto sperren, begründen wir das (Art. 17 DSA), außer bei Spam oder wenn eine Behörde es untersagt.
 
 ## 5. Käufe, Abonnements und Werbung
 
