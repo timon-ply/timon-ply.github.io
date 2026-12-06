@@ -111,7 +111,7 @@ const siblings = (d) => docs.filter((x) => x.app === d.app && x.doc === d.doc).s
 const find = (app, doc, lang) => docs.find((x) => x.app === app && x.doc === doc && x.lang === lang);
 
 // ---- shared chrome -----------------------------------------------------
-function shell({ from, lang, title, description, body, langSwitch, nav = 'docs', canonical }) {
+function shell({ from, lang, title, body, langs, canonical }) {
   const t = UI[lang] ?? UI.en;
   const home = lang === 'de' ? '/de/' : '/';
   const support = lang === 'de' ? '/de/support/' : '/support/';
@@ -123,44 +123,32 @@ function shell({ from, lang, title, description, body, langSwitch, nav = 'docs',
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="${esc(description)}">
 <meta name="color-scheme" content="dark light">
-<title>${esc(title)} | Timon Polley</title>
+<title>${esc(title)} – Timon Polley</title>
 ${RELATIVE ? '' : `<link rel="canonical" href="https://timonply.com${canonical ?? from}">\n`}<link rel="icon" href="${L('/assets/favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="${L('/assets/site.css')}">
-<script src="${L('/assets/site.js')}"></script>
+<script src="${L('/assets/site.js')}" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top">
-  <a class="brand" href="${L(home)}"><span class="brand-mark" aria-hidden="true"></span>Timon Polley</a>
-  <nav class="top-nav" aria-label="${t.nav}">
-    <a href="${L(home)}"${nav === 'docs' ? ' aria-current="page"' : ''}>${t.apps}</a>
-    <a href="${L(support)}"${nav === 'support' ? ' aria-current="page"' : ''}>${t.contact}</a>
-  </nav>
-  <div class="top-tools">
-    ${langSwitch}
-    <button class="theme" type="button" data-theme-toggle aria-label="${t.theme}"><span aria-hidden="true"></span></button>
-  </div>
+  <a class="brand" href="${L(home)}">Timon Polley</a>
+  <nav class="langs" aria-label="${t.language}">${langs.map((o) => `<a href="${L(o.href)}" lang="${o.lang}" hreflang="${o.lang}" title="${LANG_NAMES[o.lang]}"${o.lang === lang ? ' aria-current="true"' : ''}>${o.lang.toUpperCase()}</a>`).join('')}</nav>
 </header>
 <main id="main">
 ${body}
 </main>
 <footer class="foot">
-  <p>Timon Polley, Bergisch Gladbach</p>
   <nav aria-label="${t.footer}">
+    <a href="${L(support)}">${t.contact}</a>
     <a href="${L(imprint.permalink)}">${t.imprint}</a>
     <a href="${L(sitePrivacy.permalink)}">${t.sitePrivacy}</a>
-    <a href="${L(support)}">${t.contact}</a>
   </nav>
 </footer>
 </body>
 </html>
 `;
 }
-
-const langSwitch = (from, t, current, options) => `<nav class="langs" aria-label="${t.language}">${options.map((o) =>
-  `<a href="${link(from, o.href)}" lang="${o.lang}" hreflang="${o.lang}" title="${LANG_NAMES[o.lang]}"${o.lang === current ? ' aria-current="true"' : ''}>${o.lang.toUpperCase()}</a>`).join('')}</nav>`;
 
 // ---- legal document page -------------------------------------------------
 function docPage(d) {
@@ -175,21 +163,16 @@ function docPage(d) {
   const used = new Set();
   const toc = [];
   let html = '';
-  let open = false;
   for (const b of blocks) {
     if (b.type === 'h' && b.level === 2) {
       // `## Title {#id}` keeps a fixed anchor; the app links to some of them.
       const fixed = /\s*\{#([A-Za-z0-9_-]+)\}\s*$/.exec(b.text);
       const text = fixed ? b.text.slice(0, fixed.index) : b.text;
       const num = /^(\d+[a-z]?)\.\s+(.*)$/.exec(text);
-      const label = num ? num[2] : text;
-      const id = fixed ? fixed[1] : num ? `s${num[1]}` : slug(label, used);
+      const id = fixed ? fixed[1] : num ? `s${num[1]}` : slug(text, used);
       used.add(id);
-      toc.push({ id, num: num?.[1], label });
-      if (open) html += '</section>\n';
-      const summary = toc.length === 1 && /kurz gesagt|in short|in brief|en resumen|en bref|要約|概要/i.test(label);
-      html += `<section class="sec${summary ? ' sec-summary' : ''}" id="${id}" aria-labelledby="${id}-h">\n<h2 id="${id}-h">${num ? `<span class="num">${num[1]}</span>` : ''}<span>${inline(label)}</span><a class="anchor" href="#${id}" aria-label="${t.sectionLink}: ${esc(label)}">#</a></h2>\n`;
-      open = true;
+      toc.push({ id, text });
+      html += `<h2 id="${id}">${inline(text)}</h2>\n`;
     } else if (b.type === 'h') {
       html += `<h${b.level}>${inline(b.text)}</h${b.level}>\n`;
     } else if (b.type === 'p') {
@@ -198,112 +181,61 @@ function docPage(d) {
       html += `<${b.type}>${b.items.map((i) => `<li>${inline(i)}</li>`).join('')}</${b.type}>\n`;
     }
   }
-  if (open) html += '</section>\n';
 
-  const sibs = siblings(d);
   const app = APPS.find((a) => a.id === d.app);
-  const others = DOC_ORDER.map((doc) => find(d.app, doc, d.lang)).filter(Boolean);
   const home = d.lang === 'de' ? '/de/' : '/';
-  const tocHtml = toc.map((s) => `<li><a href="#${s.id}">${s.num ? `<span class="num">${s.num}</span>` : ''}<span>${inline(s.label)}</span></a></li>`).join('\n');
-
-  const body = `<article class="doc" data-doc>
+  const body = `<article class="doc">
 <header class="doc-head">
-  <p class="crumbs"><a href="${link(from, home)}">${t.apps}</a><span aria-hidden="true">/</span>${app ? `<a href="${link(from, home + '#' + app.id)}">${esc(app.name)}</a><span aria-hidden="true">/</span>` : ''}<span>${esc(d.docType)}</span></p>
+  ${app ? `<p class="back"><a href="${link(from, home + '#' + app.id)}">${esc(app.name)}</a></p>` : ''}
   <h1>${inline(h1)}</h1>
-  <dl class="facts">
-    ${meta ? `<div><dt>${t.status}</dt><dd>${inline(meta.replace(/^(Stand|Last updated|Zuletzt aktualisiert|Updated|Última actualización|Actualizado|Dernière mise à jour|最終更新日?|更新日)\s*[:：]\s*/i, ''))}</dd></div>` : ''}
-    <div class="fact-lang"><dt>${t.language}</dt><dd>${langSwitch(from, t, d.lang, sibs.map((s) => ({ lang: s.lang, href: s.permalink })))}</dd></div>
-    ${toc.length ? `<div><dt>${t.length}</dt><dd>${toc.length} ${t.sections}</dd></div>` : ''}
-  </dl>
+  ${meta ? `<p class="meta">${inline(meta)}</p>` : ''}
 </header>
 <div class="doc-grid">
-  <aside class="doc-side">
-    ${toc.length ? `<details class="toc" data-toc open>
-      <summary>${t.contents}</summary>
-      <ol>
-${tocHtml}
-      </ol>
-    </details>` : ''}
-    ${others.length > 1 ? `<nav class="more" aria-label="${t.moreDocs}">
-      <p>${app ? esc(app.name) : 'Timon Polley'}</p>
-      <ul>${others.map((o) => `<li><a href="${link(from, o.permalink)}"${o === d ? ' aria-current="page"' : ''}>${esc(o.docType)}</a></li>`).join('')}</ul>
-    </nav>` : ''}
-  </aside>
+  ${toc.length > 2 ? `<details class="toc" data-toc>
+    <summary>${t.contents}</summary>
+    <ol>
+${toc.map((s) => `<li><a href="#${s.id}">${inline(s.text)}</a></li>`).join('\n')}
+    </ol>
+  </details>` : '<div></div>'}
   <div class="doc-body">
 ${html}
   </div>
 </div>
 </article>`;
-  return shell({
-    from, lang: d.lang, title: d.title, description: `${d.docType}${app ? ` – ${app.name}` : ''}`, body,
-    langSwitch: langSwitch(from, t, d.lang, sibs.map((s) => ({ lang: s.lang, href: s.permalink }))),
-  });
+  return shell({ from, lang: d.lang, title: d.title, body, langs: siblings(d).map((s) => ({ lang: s.lang, href: s.permalink })) });
 }
 
-// ---- home: the document matrix -------------------------------------------
+// ---- home ------------------------------------------------------------------
 function homePage(lang) {
-  const t = UI[lang];
   const h = HOME[lang];
   const from = lang === 'de' ? '/de/' : '/';
-  const cols = DOC_ORDER.filter((doc) => APPS.some((a) => docs.some((d) => d.app === a.id && d.doc === doc)));
-  const cell = (app, doc) => {
-    const list = docs.filter((d) => d.app === app.id && d.doc === doc).sort((a, b) => (a.lang === lang ? -1 : b.lang === lang ? 1 : 0));
-    if (!list.length) return `<td class="none"><span data-label="${h.docs[doc]}">${h.none}</span></td>`;
-    return `<td><span class="cell-label">${h.docs[doc]}</span><span class="cell-langs">${list.map((d) =>
-      `<a href="${link(from, d.permalink)}" hreflang="${d.lang}"${d.lang === lang ? ' class="main"' : ''} aria-label="${esc(d.docType)} ${esc(app.name)} (${LANG_NAMES[d.lang]})">${d.lang.toUpperCase()}</a>`).join('')}</span></td>`;
-  };
-  const body = `<section class="hero">
-  <h1>${h.title}</h1>
-  <p class="lead">${h.lead}</p>
-</section>
-<section class="matrix-wrap" aria-labelledby="matrix-title">
-  <h2 id="matrix-title" class="visually-hidden">${h.matrixTitle}</h2>
-  <table class="matrix">
-    <thead><tr><th scope="col">${h.app}</th>${cols.map((c) => `<th scope="col">${h.docs[c]}</th>`).join('')}</tr></thead>
-    <tbody>
-${APPS.map((app) => `<tr id="${app.id}">
-  <th scope="row"><div class="app">
-    <img src="${link(from, `/assets/icons/${app.id}-192.png`)}" alt="" width="56" height="56">
-    <span class="app-name">${esc(app.name)}</span>
-    <span class="app-sum">${app.summary[lang]}</span>
-    ${app.store ? `<a class="app-store" href="${app.store}">${h.store}</a>` : `<span class="app-store soon">${h.soon}</span>`}
-  </div></th>
-  ${cols.map((c) => cell(app, c)).join('\n  ')}
-</tr>`).join('\n')}
-    </tbody>
-  </table>
-  <p class="matrix-note">${h.note}</p>
-</section>
-<section class="contact-strip">
-  <h2>${h.contactTitle}</h2>
-  <p>${h.contactText}</p>
-  <a class="btn" href="${link(from, lang === 'de' ? '/de/support/' : '/support/')}">${h.contactCta}</a>
-</section>`;
-  return shell({
-    from, lang, title: h.pageTitle, description: h.lead, body,
-    langSwitch: langSwitch(from, t, lang, [{ lang: 'de', href: '/de/' }, { lang: 'en', href: '/' }]),
-  });
+  const body = `<h1 class="page-title">${h.title}</h1>
+<ul class="apps">
+${APPS.map((app) => `<li id="${app.id}">
+  <img src="${link(from, `/assets/icons/${app.id}-192.png`)}" alt="" width="48" height="48">
+  <div class="app-id">
+    <h2>${esc(app.name)}</h2>
+    <p>${app.summary[lang]}</p>
+  </div>
+  <nav aria-label="${esc(app.name)}">
+    ${DOC_ORDER.map((doc) => find(app.id, doc, lang) ?? find(app.id, doc, 'en')).filter(Boolean).map((d) => `<a href="${link(from, d.permalink)}">${h.docs[d.doc]}</a>`).join('\n    ')}
+    ${app.store ? `<a href="${app.store}">App Store</a>` : ''}
+  </nav>
+</li>`).join('\n')}
+</ul>`;
+  return shell({ from, lang, title: h.title, body, langs: [{ lang: 'de', href: '/de/' }, { lang: 'en', href: '/' }] });
 }
 
 function supportPage(lang) {
-  const t = UI[lang];
   const s = SUPPORT[lang];
   const from = lang === 'de' ? '/de/support/' : '/support/';
   const mail = (r) => `mailto:dev@timonply.com?subject=${encodeURIComponent(r.subject)}&amp;body=${encodeURIComponent(r.body)}`;
-  const body = `<section class="hero hero-small">
-  <h1>${s.title}</h1>
-  <p class="lead">${s.lead}</p>
-  <p class="mail"><a href="mailto:dev@timonply.com">dev@timonply.com</a></p>
-</section>
-<section class="reasons" aria-label="${s.reasonsLabel}">
-  <ul>
-${s.reasons.map((r) => `<li${r.id ? ` id="${r.id}"` : ''}><div><h2>${r.title}</h2><p>${r.text}</p></div><a class="btn" href="${mail(r)}">${r.cta}</a></li>`).join('\n')}
-  </ul>
-</section>`;
-  return shell({
-    from, lang, nav: 'support', title: s.pageTitle, description: s.lead, body,
-    langSwitch: langSwitch(from, t, lang, [{ lang: 'de', href: '/de/support/' }, { lang: 'en', href: '/support/' }]),
-  });
+  const body = `<h1 class="page-title">${s.title}</h1>
+<p class="mail"><a href="mailto:dev@timonply.com">dev@timonply.com</a></p>
+<ul class="reasons">
+${s.reasons.map((r) => `<li${r.id ? ` id="${r.id}"` : ''}><a href="${mail(r)}"><span>${r.title}</span><small>${r.hint}</small></a></li>`).join('\n')}
+</ul>`;
+  return shell({ from, lang, title: s.title, body, langs: [{ lang: 'de', href: '/de/support/' }, { lang: 'en', href: '/support/' }] });
 }
 
 // ---- write ---------------------------------------------------------------
