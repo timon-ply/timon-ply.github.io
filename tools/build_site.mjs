@@ -111,6 +111,24 @@ const siblings = (d) => docs.filter((x) => x.app === d.app && x.doc === d.doc).s
 const find = (app, doc, lang) => docs.find((x) => x.app === app && x.doc === doc && x.lang === lang);
 
 // ---- shared chrome -----------------------------------------------------
+const svg = (d) => `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  privacy: svg('<path d="M12 3 5 6v5c0 4.5 2.9 8.3 7 10 4.1-1.7 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>'),
+  terms: svg('<path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/>'),
+  deletion: svg('<path d="M4 7h16M10 7V4h4v3M6 7l1 13h10l1-13M10 11v5M14 11v5"/>'),
+  accessibility: svg('<circle cx="12" cy="5" r="1.6"/><path d="M5 9h14M12 9v5m0 0-3 6m3-6 3 6"/>'),
+  csae: svg('<path d="M12 20s-7-4.3-7-9.5A4 4 0 0 1 12 8a4 4 0 0 1 7 2.5C19 15.7 12 20 12 20z"/>'),
+  help: svg('<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.300c-.7.4-1 .9-1 1.700M12 17v.01"/>'),
+  impressum: svg('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'),
+  chevron: svg('<path d="m9 6 6 6-6 6"/>'),
+  back: svg('<path d="m15 6-6 6 6 6"/>'),
+  external: svg('<path d="M14 5h5v5M19 5l-8 8M11 6H6v12h12v-5"/>'),
+  mail: svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/>'),
+  copy: svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/>'),
+  theme: svg('<circle cx="12" cy="12" r="8"/><path d="M12 4v16a8 8 0 0 0 0-16z" fill="currentColor"/>'),
+  list: svg('<path d="M5 7h14M5 12h14M5 17h9"/>'),
+};
+
 function shell({ from, lang, title, body, langs, canonical }) {
   const t = UI[lang] ?? UI.en;
   const home = lang === 'de' ? '/de/' : '/';
@@ -127,13 +145,15 @@ function shell({ from, lang, title, body, langs, canonical }) {
 <title>${esc(title)} – Timon Polley</title>
 ${RELATIVE ? '' : `<link rel="canonical" href="https://timonply.com${canonical ?? from}">\n`}<link rel="icon" href="${L('/assets/favicon.svg')}" type="image/svg+xml">
 <link rel="stylesheet" href="${L('/assets/site.css')}">
-<script src="${L('/assets/site.js')}" defer></script>
+<script src="${L('/assets/site.js')}"></script>
 </head>
 <body>
 <a class="skip" href="#main">${t.skip}</a>
 <header class="top">
   <a class="brand" href="${L(home)}">Timon Polley</a>
-  <nav class="langs" aria-label="${t.language}">${langs.map((o) => `<a href="${L(o.href)}" lang="${o.lang}" hreflang="${o.lang}" title="${LANG_NAMES[o.lang]}"${o.lang === lang ? ' aria-current="true"' : ''}>${o.lang.toUpperCase()}</a>`).join('')}</nav>
+  <a class="top-link" href="${L(support)}">${t.contact}</a>
+  <nav class="seg" aria-label="${t.language}">${langs.map((o) => `<a href="${L(o.href)}" lang="${o.lang}" hreflang="${o.lang}" title="${LANG_NAMES[o.lang]}"${o.lang === lang ? ' aria-current="true"' : ''}>${o.lang.toUpperCase()}</a>`).join('')}</nav>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="${t.theme}">${ICON.theme}</button>
 </header>
 <main id="main">
 ${body}
@@ -163,16 +183,21 @@ function docPage(d) {
   const used = new Set();
   const toc = [];
   let html = '';
+  let open = false;
   for (const b of blocks) {
     if (b.type === 'h' && b.level === 2) {
       // `## Title {#id}` keeps a fixed anchor; the app links to some of them.
       const fixed = /\s*\{#([A-Za-z0-9_-]+)\}\s*$/.exec(b.text);
       const text = fixed ? b.text.slice(0, fixed.index) : b.text;
       const num = /^(\d+[a-z]?)\.\s+(.*)$/.exec(text);
+      const label = num ? num[2] : text;
       const id = fixed ? fixed[1] : num ? `s${num[1]}` : slug(text, used);
       used.add(id);
-      toc.push({ id, text });
-      html += `<h2 id="${id}">${inline(text)}</h2>\n`;
+      toc.push({ id, num: num?.[1], label });
+      if (open) html += '</section>\n';
+      const summary = toc.length === 1 && /kurz gesagt|in short|in brief|en resumen|en bref|要約|概要/i.test(label);
+      html += `<section class="sec${summary ? ' sec-summary' : ''}" id="${id}">\n<h2>${num ? `<span class="num">${num[1]}</span>` : ''}${inline(label)}</h2>\n`;
+      open = true;
     } else if (b.type === 'h') {
       html += `<h${b.level}>${inline(b.text)}</h${b.level}>\n`;
     } else if (b.type === 'p') {
@@ -181,20 +206,25 @@ function docPage(d) {
       html += `<${b.type}>${b.items.map((i) => `<li>${inline(i)}</li>`).join('')}</${b.type}>\n`;
     }
   }
+  if (open) html += '</section>\n';
 
   const app = APPS.find((a) => a.id === d.app);
   const home = d.lang === 'de' ? '/de/' : '/';
-  const body = `<article class="doc">
+  const labels = (HOME[d.lang] ?? HOME.en).docs;
+  const others = DOC_ORDER.map((doc) => find(d.app, doc, d.lang)).filter(Boolean);
+  const body = `<div class="progress" data-progress></div>
+<article class="doc">
 <header class="doc-head">
-  ${app ? `<p class="back"><a href="${link(from, home + '#' + app.id)}">${esc(app.name)}</a></p>` : ''}
+  ${app ? `<a class="chip" href="${link(from, home + '#' + app.id)}">${ICON.back}<img src="${link(from, `/assets/icons/${app.id}-192.png`)}" alt="" width="24" height="24">${esc(app.name)}</a>` : ''}
   <h1>${inline(h1)}</h1>
   ${meta ? `<p class="meta">${inline(meta)}</p>` : ''}
+  ${others.length > 1 ? `<nav class="tabs">${others.map((o) => `<a href="${link(from, o.permalink)}"${o === d ? ' aria-current="page"' : ''}>${ICON[o.doc] ?? ''}${UI[d.lang] && HOME[d.lang] ? labels[o.doc] : esc(o.docType)}</a>`).join('')}</nav>` : ''}
 </header>
 <div class="doc-grid">
   ${toc.length > 2 ? `<details class="toc" data-toc>
-    <summary>${t.contents}</summary>
+    <summary>${ICON.list}${t.contents}</summary>
     <ol>
-${toc.map((s) => `<li><a href="#${s.id}">${inline(s.text)}</a></li>`).join('\n')}
+${toc.map((s) => `<li><a href="#${s.id}">${s.num ? `<span class="num">${s.num}</span>` : ''}<span>${inline(s.label)}</span></a></li>`).join('\n')}
     </ol>
   </details>` : '<div></div>'}
   <div class="doc-body">
@@ -210,19 +240,18 @@ function homePage(lang) {
   const h = HOME[lang];
   const from = lang === 'de' ? '/de/' : '/';
   const body = `<h1 class="page-title">${h.title}</h1>
-<ul class="apps">
-${APPS.map((app) => `<li id="${app.id}">
-  <img src="${link(from, `/assets/icons/${app.id}-192.png`)}" alt="" width="48" height="48">
-  <div class="app-id">
-    <h2>${esc(app.name)}</h2>
-    <p>${app.summary[lang]}</p>
-  </div>
+<div class="apps">
+${APPS.map((app) => `<section class="card" id="${app.id}">
+  <header>
+    <img src="${link(from, `/assets/icons/${app.id}-192.png`)}" alt="" width="64" height="64">
+    <div><h2>${esc(app.name)}</h2><p>${app.summary[lang]}</p></div>
+  </header>
   <nav aria-label="${esc(app.name)}">
-    ${DOC_ORDER.map((doc) => find(app.id, doc, lang) ?? find(app.id, doc, 'en')).filter(Boolean).map((d) => `<a href="${link(from, d.permalink)}">${h.docs[d.doc]}</a>`).join('\n    ')}
-    ${app.store ? `<a href="${app.store}">App Store</a>` : ''}
+    ${DOC_ORDER.map((doc) => find(app.id, doc, lang) ?? find(app.id, doc, 'en')).filter(Boolean).map((d) => `<a class="row" href="${link(from, d.permalink)}">${ICON[d.doc]}<span>${h.docs[d.doc]}</span>${ICON.chevron}</a>`).join('\n    ')}
   </nav>
-</li>`).join('\n')}
-</ul>`;
+  ${app.store ? `<a class="btn" href="${app.store}">App Store${ICON.external}</a>` : ''}
+</section>`).join('\n')}
+</div>`;
   return shell({ from, lang, title: h.title, body, langs: [{ lang: 'de', href: '/de/' }, { lang: 'en', href: '/' }] });
 }
 
@@ -231,10 +260,13 @@ function supportPage(lang) {
   const from = lang === 'de' ? '/de/support/' : '/support/';
   const mail = (r) => `mailto:dev@timonply.com?subject=${encodeURIComponent(r.subject)}&amp;body=${encodeURIComponent(r.body)}`;
   const body = `<h1 class="page-title">${s.title}</h1>
-<p class="mail"><a href="mailto:dev@timonply.com">dev@timonply.com</a></p>
-<ul class="reasons">
-${s.reasons.map((r) => `<li${r.id ? ` id="${r.id}"` : ''}><a href="${mail(r)}"><span>${r.title}</span><small>${r.hint}</small></a></li>`).join('\n')}
-</ul>`;
+<div class="mailbox">
+  <a class="mail" href="mailto:dev@timonply.com">${ICON.mail}dev@timonply.com</a>
+  <button class="btn ghost" type="button" data-copy="dev@timonply.com" data-done="${s.copied}">${ICON.copy}<span>${s.copy}</span></button>
+</div>
+<div class="reasons">
+${s.reasons.map((r) => `<a class="row"${r.id ? ` id="${r.id}"` : ''} href="${mail(r)}"><span><strong>${r.title}</strong><small>${r.hint}</small></span>${ICON.chevron}</a>`).join('\n')}
+</div>`;
   return shell({ from, lang, title: s.title, body, langs: [{ lang: 'de', href: '/de/support/' }, { lang: 'en', href: '/support/' }] });
 }
 

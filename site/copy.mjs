@@ -9,11 +9,11 @@ export const APPS = [
 ];
 
 export const UI = {
-  en: { skip: 'Skip to content', contact: 'Contact', imprint: 'Legal notice', sitePrivacy: 'Privacy', language: 'Language', contents: 'Contents', footer: 'Footer' },
-  de: { skip: 'Zum Inhalt', contact: 'Kontakt', imprint: 'Impressum', sitePrivacy: 'Datenschutz', language: 'Sprache', contents: 'Inhalt', footer: 'Fußzeile' },
-  es: { skip: 'Ir al contenido', contact: 'Contacto', imprint: 'Aviso legal', sitePrivacy: 'Privacidad', language: 'Idioma', contents: 'Contenido', footer: 'Pie de página' },
-  fr: { skip: 'Aller au contenu', contact: 'Contact', imprint: 'Mentions légales', sitePrivacy: 'Confidentialité', language: 'Langue', contents: 'Sommaire', footer: 'Pied de page' },
-  ja: { skip: '本文へ', contact: 'お問い合わせ', imprint: '運営者情報', sitePrivacy: 'プライバシー', language: '言語', contents: '目次', footer: 'フッター' },
+  en: { skip: 'Skip to content', contact: 'Contact', imprint: 'Legal notice', sitePrivacy: 'Privacy', language: 'Language', contents: 'Contents', footer: 'Footer', theme: 'Dark or light' },
+  de: { skip: 'Zum Inhalt', contact: 'Kontakt', imprint: 'Impressum', sitePrivacy: 'Datenschutz', language: 'Sprache', contents: 'Inhalt', footer: 'Fußzeile', theme: 'Dunkel oder hell' },
+  es: { skip: 'Ir al contenido', contact: 'Contacto', imprint: 'Aviso legal', sitePrivacy: 'Privacidad', language: 'Idioma', contents: 'Contenido', footer: 'Pie de página', theme: 'Oscuro o claro' },
+  fr: { skip: 'Aller au contenu', contact: 'Contact', imprint: 'Mentions légales', sitePrivacy: 'Confidentialité', language: 'Langue', contents: 'Sommaire', footer: 'Pied de page', theme: 'Sombre ou clair' },
+  ja: { skip: '本文へ', contact: 'お問い合わせ', imprint: '運営者情報', sitePrivacy: 'プライバシー', language: '言語', contents: '目次', footer: 'フッター', theme: 'ダーク／ライト' },
 };
 
 export const HOME = {
@@ -23,7 +23,7 @@ export const HOME = {
 
 export const SUPPORT = {
   en: {
-    title: 'Contact',
+    title: 'Contact', copy: 'Copy', copied: 'Copied',
     reasons: [
       { title: 'App support', hint: 'App, platform, version, problem', subject: 'App support', body: 'App: \nPlatform: \nApp version: \nProblem: ' },
       { id: 'privacy-requests', title: 'Privacy request', hint: 'App and request', subject: 'Privacy request', body: 'App: \nRequest: ' },
@@ -32,7 +32,7 @@ export const SUPPORT = {
     ],
   },
   de: {
-    title: 'Kontakt',
+    title: 'Kontakt', copy: 'Kopieren', copied: 'Kopiert',
     reasons: [
       { title: 'Hilfe zur App', hint: 'App, Plattform, Version, Problem', subject: 'App-Hilfe', body: 'App: \nPlattform: \nApp-Version: \nProblem: ' },
       { id: 'privacy-requests', title: 'Datenschutzanfrage', hint: 'App und Anliegen', subject: 'Datenschutzanfrage', body: 'App: \nAnliegen: ' },
