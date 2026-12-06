@@ -129,11 +129,11 @@ const ICON = {
   list: svg('<path d="M5 7h14M5 12h14M5 17h9"/>'),
 };
 
-function shell({ from, lang, title, body, langs, canonical }) {
+function shell({ from, lang, title, body, langs, canonical, app = '' }) {
   const t = UI[lang] ?? UI.en;
   const home = lang === 'de' ? '/de/' : '/';
   const support = lang === 'de' ? '/de/support/' : '/support/';
-  const imprint = find('', 'impressum', lang) ?? find('', 'impressum', 'en');
+  const imprint = find('', 'impressum', lang) ?? find(app, 'impressum', lang) ?? find('', 'impressum', 'en');
   const sitePrivacy = find('', 'privacy', lang) ?? find('', 'privacy', 'en');
   const L = (to) => link(from, to);
   return `<!DOCTYPE html>
@@ -232,7 +232,7 @@ ${html}
   </div>
 </div>
 </article>`;
-  return shell({ from, lang: d.lang, title: d.title, body, langs: siblings(d).map((s) => ({ lang: s.lang, href: s.permalink })) });
+  return shell({ from, lang: d.lang, app: d.app, title: d.title, body, langs: siblings(d).map((s) => ({ lang: s.lang, href: s.permalink })) });
 }
 
 // ---- home ------------------------------------------------------------------
@@ -262,7 +262,7 @@ function supportPage(lang) {
   const body = `<h1 class="page-title">${s.title}</h1>
 <div class="mailbox">
   <a class="mail" href="mailto:dev@timonply.com">${ICON.mail}dev@timonply.com</a>
-  <button class="btn ghost" type="button" data-copy="dev@timonply.com" data-done="${s.copied}">${ICON.copy}<span>${s.copy}</span></button>
+  <button class="btn ghost" type="button" data-copy="dev@timonply.com" data-done="${s.copied}">${ICON.copy}<span aria-live="polite">${s.copy}</span></button>
 </div>
 <div class="reasons">
 ${s.reasons.map((r) => `<a class="row"${r.id ? ` id="${r.id}"` : ''} href="${mail(r)}"><span><strong>${r.title}</strong><small>${r.hint}</small></span>${ICON.chevron}</a>`).join('\n')}
