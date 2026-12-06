@@ -32,6 +32,8 @@ Information in accordance with Section 5 DDG.
 
 VAT identification number under Section 27a of the German VAT Act (UStG): DE460704313
 
+Responsible for journalistic and editorial content under Section 18(2) MStV: Timon Polley, address as above.
+
 ## Consumer dispute resolution
 
 We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board under the German Consumer Dispute Resolution Act (VSBG).

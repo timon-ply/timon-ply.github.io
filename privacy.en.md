@@ -14,11 +14,11 @@ redirect_from:
 ---
 # Website Privacy Notice
 
-Last Updated: August 30, 2026
+Last Updated: December 6, 2026
 
 ## Scope
 
-This notice covers visits to timonply.com and messages sent to the published support email address. Processing inside an application is described in that application's privacy policy.
+This notice covers visits to timonply.com including all its pages (app pages, articles, legal documents, support) and messages sent to the published support email address. Processing inside an application is described in that application's privacy policy.
 
 ## Controller and contact
 
@@ -34,15 +34,15 @@ Phone: +49 178 9702884
 
 This static website is hosted with GitHub Pages. [GitHub's Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection) states that a visitor's IP address is logged and stored for security purposes whether or not the visitor is signed in. Technical request data such as the requested path, time, browser, device, and network information may also be processed when the site is delivered.
 
-The purposes are secure and reliable website delivery, troubleshooting, and protection against misuse. The legal basis relied on by the site operator is Article 6(1)(f) GDPR: the legitimate interests in operating a secure, available legal-document and support site.
+The purposes are secure and reliable website delivery, troubleshooting, and protection against misuse. The legal basis relied on by the site operator is Article 6(1)(f) GDPR: the legitimate interests in operating a secure, available site for app information, legal documents and support.
 
-GitHub, Inc. is the hosting provider and a recipient of data needed to deliver the site. Processing may take place in the United States and other countries. GitHub describes its international-transfer safeguards and its own retention practices in the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
+GitHub, Inc. is the hosting provider and a recipient of data needed to deliver the site. Processing may take place in the United States and other countries. GitHub states that it is certified under the EU-US Data Privacy Framework; the European Commission's adequacy decision therefore applies to the United States (Article 45 GDPR). GitHub describes its international-transfer safeguards and its own retention practices in the [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement).
 
 The site operator does not add a separate server log or use GitHub's raw access logs through this site's code.
 
 ## No analytics, advertising, or optional cookies
 
-The website's own source code does not include analytics, advertising, tracking pixels, optional cookies, local storage, or third-party web fonts. Styles, scripts, and app icons are loaded from the same site. No consent banner is used for features in the site's own code because those features do not store information on or read information from a visitor's device beyond what is necessary to deliver the requested page.
+The website's own source code does not include analytics, advertising, tracking pixels, optional cookies, local storage, or third-party web fonts. Styles, scripts, fonts, images, and app icons are loaded from the same site. Links to app stores or sources lead to other providers, which receive data only when you click them. No consent banner is used for features in the site's own code because those features do not store information on or read information from a visitor's device beyond what is necessary to deliver the requested page.
 
 This statement must be reviewed before analytics, embedded media, external fonts, advertising, personalization, or other third-party features are added.
 

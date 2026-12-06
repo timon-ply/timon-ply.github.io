@@ -21,16 +21,18 @@ redirect_from:
 Timon Polley<br>
 Gutenbergstraße 5<br>
 51469 Bergisch Gladbach<br>
-Germany
+ドイツ
 
-Email: [dev@timonply.com](mailto:dev@timonply.com)<br>
-Phone: +49 178 9702884
+メール: [dev@timonply.com](mailto:dev@timonply.com)<br>
+電話: +49 178 9702884
 
 ## 提供者情報
 
 DDG第5条に基づく情報。
 
 付加価値税識別番号（USt-IdNr.、ドイツ売上税法第27a条）: DE460704313
+
+MStV第18条第2項に基づく報道・編集コンテンツの責任者：Timon Polley（住所は上記のとおり）。
 
 ## 消費者紛争解決
 
