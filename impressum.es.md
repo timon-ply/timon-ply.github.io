@@ -21,16 +21,18 @@ redirect_from:
 Timon Polley<br>
 Gutenbergstraße 5<br>
 51469 Bergisch Gladbach<br>
-Germany
+Alemania
 
-Email: [dev@timonply.com](mailto:dev@timonply.com)<br>
-Phone: +49 178 9702884
+Correo electrónico: [dev@timonply.com](mailto:dev@timonply.com)<br>
+Teléfono: +49 178 9702884
 
 ## Información del proveedor
 
 Información conforme al § 5 DDG.
 
 Número de identificación a efectos del IVA, conforme al § 27a UStG: DE460704313
+
+Responsable del contenido periodístico y editorial conforme al § 18.2 MStV: Timon Polley, con la dirección indicada arriba.
 
 ## Resolución de litigios de consumo
 
