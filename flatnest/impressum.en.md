@@ -32,6 +32,8 @@ Provider information under Section 5 DDG for this app offering. The general lega
 
 VAT identification number under Section 27a of the German VAT Act (UStG): DE460704313
 
+Single point of contact under Articles 11 and 12 DSA for authorities and users: dev@timonply.com (German, English).
+
 ## Consumer dispute resolution
 
 We are not willing or obliged to participate in dispute resolution proceedings before a consumer arbitration board under the German Consumer Dispute Resolution Act (VSBG).

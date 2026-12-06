@@ -32,6 +32,8 @@ Angaben nach § 5 DDG für dieses App-Angebot. Die allgemeine Impressumsseite is
 
 Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE460704313
 
+Zentrale Kontaktstelle nach Art. 11 und 12 DSA für Behörden und Nutzer: dev@timonply.com (Deutsch, Englisch).
+
 ## Verbraucherstreitbeilegung
 
 Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle nach dem VSBG teilzunehmen.
