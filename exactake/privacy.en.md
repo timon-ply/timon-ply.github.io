@@ -61,7 +61,7 @@ You can create an account for sync and coaching.
 - **Data:** email address, password (only as a hash at our service provider), account ID, sign-in and verification times, technical connection data such as IP address.
 - **Purpose:** provide the account, sign-in, email verification, password reset, abuse prevention.
 - **Legal basis:** Art. 6(1)(b) GDPR (contract of use).
-- **Service provider:** Google Firebase Authentication (see section 13). This service runs in data centres in the USA.
+- **Service provider:** Google Firebase Authentication (see section 13). This service runs in data centres in the USA. When you use the account, the Firebase software we use stores on your device on which days it was used. This information is sent to Google together with the software's version number so that Google can see which versions are in use. The information itself contains nothing that points to you.
 - **Abuse protection:** when you sign in, the app uses Firebase App Check with Google Play Integrity to check that the request comes from a genuine Exactake app. A device token is sent to Google. Legal basis: Art. 6(1)(f) GDPR (protecting the service and your data); access to your device is strictly necessary for this (Section 25(2) no. 2 TDDDG).
 - **Retention:** until you delete the account. Google then deletes the account data from its systems within 180 days at most; Google keeps logs with IP addresses for a few weeks.
 

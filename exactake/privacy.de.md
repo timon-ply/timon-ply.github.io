@@ -61,7 +61,7 @@ Für Synchronisierung und Coaching kannst du ein Konto anlegen.
 - **Daten:** E-Mail-Adresse, Passwort (nur als Hash bei unserem Dienstleister), Konto-ID, Zeitpunkte von Anmeldung und Bestätigung, technische Verbindungsdaten wie IP-Adresse.
 - **Zweck:** Konto bereitstellen, Anmeldung, Bestätigung der E-Mail, Passwort zurücksetzen, Missbrauch verhindern.
 - **Rechtsgrundlage:** Art. 6 Abs. 1 lit. b DSGVO (Nutzungsvertrag).
-- **Dienstleister:** Google Firebase Authentication (siehe Abschnitt 13). Dieser Dienst läuft in Rechenzentren in den USA.
+- **Dienstleister:** Google Firebase Authentication (siehe Abschnitt 13). Dieser Dienst läuft in Rechenzentren in den USA. Wenn du das Konto nutzt, speichert die von uns eingesetzte Firebase-Software auf deinem Gerät, an welchen Tagen sie verwendet wurde. Diese Angabe wird zusammen mit der Versionsnummer der Software an Google übermittelt, damit Google erkennen kann, welche Versionen im Einsatz sind. Die Angabe selbst enthält nichts, was auf dich hinweist.
 - **Schutz vor Missbrauch:** Wenn du dich anmeldest, prüft die App über Firebase App Check mit Google Play Integrity, ob die Anfrage von einer echten Exactake-App kommt. Dabei wird ein Gerätetoken an Google übermittelt. Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO (Schutz des Dienstes und deiner Daten); der Zugriff auf dein Gerät ist dafür unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG).
 - **Speicherdauer:** bis du das Konto löschst. Danach löscht Google die Kontodaten aus seinen Systemen innerhalb von höchstens 180 Tagen; Protokolle mit IP-Adressen bewahrt Google einige Wochen auf.
 

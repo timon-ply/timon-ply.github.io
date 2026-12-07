@@ -63,7 +63,7 @@ Puedes crear una cuenta para la sincronización y el coaching.
 - **Datos:** dirección de correo electrónico, contraseña (nuestro proveedor solo la conserva en forma de hash), ID de cuenta, fecha y hora de inicio de sesión y de verificación, datos técnicos de conexión como la dirección IP.
 - **Finalidad:** proporcionar la cuenta, permitir el inicio de sesión, verificar el correo electrónico, restablecer la contraseña y prevenir abusos.
 - **Base jurídica:** art. 6.1.b RGPD (contrato de uso).
-- **Proveedor de servicios:** Google Firebase Authentication (consulta el apartado 13). Este servicio funciona en centros de datos de EE. UU.
+- **Proveedor de servicios:** Google Firebase Authentication (consulta el apartado 13). Este servicio funciona en centros de datos de EE. UU. Cuando usas la cuenta, el software Firebase que utilizamos guarda en tu dispositivo los días en que se ha usado. Esta información se envía a Google junto con el número de versión del software para que Google pueda saber qué versiones están en uso. La información en sí no contiene nada que remita a ti.
 - **Protección contra abusos:** al iniciar sesión, la app usa Firebase App Check con Google Play Integrity para comprobar que la solicitud procede de una app Exactake auténtica. Se envía a Google un token del dispositivo. Base jurídica: art. 6.1.f RGPD (proteger el servicio y tus datos). Para ello, es estrictamente necesario acceder a tu dispositivo (§ 25, apdo. 2, n.º 2, TDDDG).
 - **Conservación:** hasta que elimines la cuenta. Google elimina entonces los datos de la cuenta de sus sistemas en un máximo de 180 días y conserva durante unas semanas los registros que contienen direcciones IP.
 
