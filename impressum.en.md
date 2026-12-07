@@ -30,7 +30,7 @@ Phone: +49 178 9702884
 
 Information in accordance with Section 5 DDG.
 
-VAT identification number under Section 27a of the German VAT Act (UStG): DE460704313
+German business identification number (W-IdNr.) under Section 139c AO: DE460704313
 
 Responsible for journalistic and editorial content under Section 18(2) MStV: Timon Polley, address as above.
 

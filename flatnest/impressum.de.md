@@ -30,7 +30,7 @@ Phone: +49 178 9702884
 
 Angaben nach § 5 DDG für dieses App-Angebot. Die allgemeine Impressumsseite ist ebenfalls verfügbar.
 
-Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE460704313
+Wirtschafts-Identifikationsnummer gemäß § 139c AO: DE460704313
 
 Zentrale Kontaktstelle nach Art. 11 und 12 DSA für Behörden und Nutzer: dev@timonply.com (Deutsch, Englisch).
 

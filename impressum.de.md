@@ -30,7 +30,7 @@ Telefon: +49 178 9702884
 
 Angaben gemäß § 5 DDG.
 
-Umsatzsteuer-Identifikationsnummer gemäß § 27a UStG: DE460704313
+Wirtschafts-Identifikationsnummer gemäß § 139c AO: DE460704313
 
 Verantwortlich für journalistisch-redaktionelle Inhalte nach § 18 Abs. 2 MStV: Timon Polley, Anschrift wie oben.
 

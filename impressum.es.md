@@ -30,7 +30,7 @@ Teléfono: +49 178 9702884
 
 Información conforme al § 5 DDG.
 
-Número de identificación a efectos del IVA, conforme al § 27a UStG: DE460704313
+Número de identificación económica alemán (W-IdNr.), conforme al § 139c AO: DE460704313
 
 Responsable del contenido periodístico y editorial conforme al § 18.2 MStV: Timon Polley, con la dirección indicada arriba.
 

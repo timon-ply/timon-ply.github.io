@@ -31,8 +31,8 @@ site: every push to `main` publishes.** Nothing private belongs in any tracked f
 - Legal wording needs human legal review. Never invent legal claims, addresses, numbers or provider names;
   take facts from the owner or from the app's own repository. Structural tests prove routes, not correctness.
 - Keep existing store-linked URLs stable. Do not add a redirect alias that collides with a canonical path.
-- The tax number in every impressum is a **Umsatzsteuer-Identifikationsnummer under § 27a UStG** (owner's
-  statement, 2026-11-10). It is not a Wirtschafts-Identifikationsnummer.
+- The tax number in every impressum is a **Wirtschafts-Identifikationsnummer (W-IdNr.) under § 139c AO**
+  (Finanzamt notice in ELSTER, 2026-09-28; owner's decision, 2026-12-07). Do not label it as USt-IdNr.
 - App hosting, previews and Android downloads do not live here (removed 2026-10-03); the structure test enforces it.
 - The working tree is dirty on purpose, see Git. Do risky merges or bulk edits in a temporary clean worktree
   (`git worktree add ..\legal-docs-tmp origin/main`), test there, push from there, then fast-forward this folder.
